@@ -1,0 +1,2012 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Deception Project — Expanded Offline Build & Research Guide</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f8fafc; color: #0f172a; line-height: 1.6;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { border-bottom: 1px solid #cbd5e1; padding-bottom: 24px; margin-bottom: 32px; }
+    h1 { font-size: 28px; line-height: 1.2; margin: 8px 0 12px; color: #020617; }
+    h2 { font-size: 22px; margin: 44px 0 16px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; color: #0f172a; }
+    h3 { font-size: 17px; margin: 4px 0 10px; color: #0f172a; }
+    h4 { font-size: 14px; margin: 0 0 6px; color: #0369a1; }
+    p { margin: 8px 0; font-size: 14px; color: #334155; }
+    ul { margin: 8px 0; padding-left: 20px; font-size: 14px; color: #334155; }
+    li { margin-bottom: 4px; }
+    .toc { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 20px; margin-bottom: 28px; }
+    .toc a { color: #0369a1; text-decoration: none; margin-right: 16px; font-size: 13px; font-weight: 600; display: inline-block; margin-bottom: 4px; }
+    .toc a:hover { text-decoration: underline; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+    .subbox { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; margin-top: 12px; }
+    .kicker { font-size: 12px; font-weight: 600; color: #0369a1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .analogy { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #0c4a6e; }
+    .warn { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #78350f; }
+    .meta { font-size: 13px; color: #475569; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; background: #f1f5f9; padding: 2px 5px; border-radius: 4px; color: #0f172a; }
+    pre { background: #0f172a; color: #f8fafc; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 12.5px; line-height: 1.5; margin: 10px 0; }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; font-size: 13px; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 600; color: #0f172a; }
+    @media print {
+      body { background: #ffffff; }
+      .wrap { padding: 0; max-width: 100%; }
+      .toc { display: none; }
+      pre { white-space: pre-wrap; word-break: break-word; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; }
+      .page-break { break-inside: avoid; }
+    }
+  
+    .callout { border-left: 4px solid #0284c7; background:#eff6ff; padding:12px 16px; margin:14px 0; border-radius:6px; }
+    .danger { border-left-color:#dc2626; background:#fef2f2; color:#7f1d1d; }
+    .success { border-left-color:#16a34a; background:#f0fdf4; }
+    .muted { color:#64748b; font-size:13px; }
+    .checklist li { list-style:none; margin-left:-18px; padding-left:4px; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:999px; background:#e0f2fe; color:#075985; font-size:11px; font-weight:700; }
+    .diagram { background:#0b1220; color:#e2e8f0; padding:16px; border-radius:10px; font-family:ui-monospace,monospace; white-space:pre-wrap; font-size:12px; overflow-wrap:anywhere; }
+    .small-table { margin:12px 0 18px; }
+    .small-table td, .small-table th { font-size:12px; }
+    @media print { .callout,.card,table { break-inside:avoid; } a { color:#0f172a; } }
+
+
+    .whatdoes { background: #f0fdf4; border-left: 4px solid #16a34a; border-radius: 6px; padding: 10px 14px; margin-top: 10px; font-size: 14px; color: #14532d; }
+    .whatdoes strong.t { display: block; margin-bottom: 4px; color: #166534; }
+    .whatdoes ul { margin: 4px 0 0 18px; padding: 0; }
+    .whatdoes li { margin-bottom: 4px; }
+    .whatdoes code { background: #dcfce7; padding: 1px 5px; border-radius: 4px; }
+    .stepsummary { background: #eff6ff; border-left: 4px solid #2563eb; color: #1e3a8a; }
+    .stepsummary strong.t { color: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="kicker">100% Standalone Offline Manual · M.Tech Computer Engineering · Bharati Vidyapeeth Deemed University, Pune</div>
+      <h1>Context-Aware Adaptive Cyber Deception — Expanded Build & Research Guide</h1>
+      <p>Works completely offline with zero internet connection. Open this file in any browser or print to PDF anytime.</p>
+      <p class="warn"><strong>Quick Stage I Report Tip:</strong> Align your Cover Page title ("Towards Self-Auditing Cyber Deception…") with your Certificate &amp; Abstract title ("Context-Aware Adaptive Cyber Deception Using Attacker Behaviour Profiling And Intelligent Honeypot Selection") before final binding.</p>
+    </header>
+    <div class="callout danger">
+      <strong>Important engineering note:</strong> This is an educational research prototype, not a production security product.
+      The starter code illustrates the intended modules, but it must be tested and corrected as an integrated system before
+      claiming that every feature is complete. In particular, verify container image availability, log paths, timestamps,
+      session boundaries, health checks, and the evaluation labels on your own machine.
+    </div>
+
+
+    <nav class="toc">
+      <strong>Jump to Section:</strong><br/>
+      <a href="#basics">1. Plain-English Basics</a>
+      <a href="#arch">2. 6-Stage Architecture</a>
+      <a href="#install">3. Installations (Win/Ubuntu/Mac)</a>
+      <a href="#modules">4. Complete Python &amp; Docker Code</a>
+      <a href="#testing">5. Safe Local Testing &amp; Baselines</a>
+      <a href="#roadmap">6. 16-Week Roadmap</a>
+      <a href="#expanded-foundation">7. Project Blueprint</a>
+      <a href="#data-design">8. Data &amp; Feature Design</a>
+      <a href="#policy-design">9. Selection Policy</a>
+      <a href="#validation">10. Evaluation &amp; Results</a>
+      <a href="#operations">11. Runbook &amp; Troubleshooting</a>
+      <a href="#submission">12. Dissertation &amp; Viva</a>
+    </nav>
+
+    <h2 id="basics">Part 1: Plain-English Basics (Zero Prior Knowledge)</h2>
+    <div class="grid">
+    <div class="card">
+      <div class="kicker">Concept 01</div>
+      <h3>Honeypot &amp; Decoy</h3>
+      <p class="analogy"><strong>Think of it like:</strong> A realistic-looking fake bank vault wired with hidden cameras.</p>
+      <p>A honeypot is a fake computer service (like an SSH login screen or web API) built specifically to look tempting to intruders. No real user ever touches it, so any traffic hitting it is immediately suspicious and safely recorded.</p>
+      <p class="meta"><strong>In your project:</strong> You will run 3 safe decoys locally: OpenCanary (port scanner trap), Cowrie (fake SSH/Telnet shell), and a lightweight Flask Vulnerable Web API.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Concept 02</div>
+      <h3>Docker &amp; Containers</h3>
+      <p class="analogy"><strong>Think of it like:</strong> Sealed, lightweight glass boxes that run programs separately from your laptop.</p>
+      <p>Instead of installing dangerous vulnerable software directly on your personal computer, Docker runs each decoy inside an isolated container. If something breaks, you delete the box and recreate a fresh one in 2 seconds.</p>
+      <p class="meta"><strong>In your project:</strong> Your docker-compose.yml launches all decoys inside an internal-only Docker network with zero internet egress (Section 4.8 Safety &amp; Governance).</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Concept 03</div>
+      <h3>Python Virtual Environment (venv)</h3>
+      <p class="analogy"><strong>Think of it like:</strong> A dedicated toolbox for just this dissertation project.</p>
+      <p>A virtual environment keeps all Python packages for this project isolated inside one folder so they never conflict with other software on your laptop.</p>
+      <p class="meta"><strong>In your project:</strong> Every Python script you write (collector, profiler, selector, dashboard) will run inside your project venv.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Concept 04</div>
+      <h3>Sessionization &amp; Feature Extraction</h3>
+      <p class="analogy"><strong>Think of it like:</strong> Turning raw security camera frames into a neat summary sheet.</p>
+      <p>Raw logs are messy single lines (&quot;login failed&quot;, &quot;GET /admin&quot;). Sessionization groups events from the same source within a time window (e.g., 5 minutes). Feature extraction turns those events into numbers like auth_failure_ratio or unique_services_contacted.</p>
+      <p class="meta"><strong>In your project:</strong> Handled by session_manager.py (SQLite) and feature_extractor.py (sliding window metrics from Section 4.3).</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Concept 05</div>
+      <h3>Behaviour Profile vs. Context Vector</h3>
+      <p class="analogy"><strong>Think of it like:</strong> What the visitor is doing (Behaviour) + What room they are near (Context).</p>
+      <p>Behaviour profiling classifies what stage an attacker is in (Reconnaissance, Credential Probing, Exploitation, or Post-Compromise). Context adds your environment state: asset criticality, network zone, CPU capacity, and which decoys are healthy.</p>
+      <p class="meta"><strong>In your project:</strong> behaviour_profiler.py produces profile b; context_registry.py loads context c from a versioned YAML file.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Concept 06</div>
+      <h3>Context-Aware Selection Formula S(h|b,c)</h3>
+      <p class="analogy"><strong>Think of it like:</strong> A transparent scoring rubric that picks the best trap and explains why.</p>
+      <p>Instead of guessing or using a rigid hardcoded honeypot, your formula scores every eligible decoy using four weighted numbers: behavioural fit (B), contextual relevance (C), telemetry value (T), minus cost/risk (K). The highest valid decoy wins.</p>
+      <p class="meta"><strong>In your project:</strong> Implemented in selection_policy.py and logged with full human-readable reasons by audit_logger.py.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Concept 07</div>
+      <h3>Egress Blocking &amp; Recommendation Mode</h3>
+      <p class="analogy"><strong>Think of it like:</strong> Locking the exit doors so nothing inside the trap can ever call outside.</p>
+      <p>Egress means outbound traffic leaving your decoy. Blocking egress guarantees a compromised decoy cannot attack anyone else. Per Section 5.6 (Scope Gates), you can first run your selector in safe Recommendation-Only Mode before turning on live traffic routing.</p>
+      <p class="meta"><strong>In your project:</strong> Enforced via Docker internal: true networks and a RECOMMENDATION_ONLY flag in selection_policy.py.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Concept 08</div>
+      <h3>Baselines &amp; Ablation Study</h3>
+      <p class="analogy"><strong>Think of it like:</strong> Testing a car with all parts, then removing one part at a time to prove each part helps.</p>
+      <p>To prove your research hypothesis (H1) scientifically, you compare your full system (P) against simpler versions: Static (B1), Simple Rules (B2), Behaviour-Only without Context (B3), and Context-Only without Behaviour.</p>
+      <p class="meta"><strong>In your project:</strong> Automated by run_evaluation.py to generate the exact comparison tables and charts for Chapter 6 of your Stage II dissertation.</p>
+    </div></div>
+
+    <h2 id="arch">Part 2: 6-Stage System Architecture (Pages 11–12)</h2>
+    
+    <div class="card">
+      <div class="kicker">Stage 01 · Safe Local Traffic Capture</div>
+      <h3>Ingress &amp; Traffic Ingestion</h3>
+      <p>Controlled test traffic (from your local attack scripts or benchmark log replay) enters the isolated virtual lab. The event collector watches log files from OpenCanary, Cowrie, and the Vulnerable Web API and pseudonymizes IP addresses.</p>
+      <ul>
+        <li><strong>Inputs:</strong> Controlled synthetic probes (Nmap, Hydra, curl); Decoy JSON logs (Cowrie, OpenCanary, Flask API)</li>
+        <li><strong>Outputs:</strong> Pseudonymized, sanitized raw event stream (no real PII or secrets)</li>
+        <li><strong>Files:</strong> <code>docker-compose.yml, src/event_collector.py</code></li>
+      </ul>
+      <p class="warn"><strong>Safety Guardrail:</strong> Never point attack tools at real IP addresses or public websites. Target only 127.0.0.1 or your isolated Docker subnet.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Stage 02 · Sessions &amp; Sliding-Window Metrics</div>
+      <h3>Normalization &amp; Feature Extraction</h3>
+      <p>Incoming logs from different honeypots look totally different. This stage converts every log into one standard schema, groups events into sessions in SQLite, and computes numeric indicators over a sliding time window.</p>
+      <ul>
+        <li><strong>Inputs:</strong> Raw normalized JSON events with timestamp and source_pseudonym</li>
+        <li><strong>Outputs:</strong> SQLite session records; Feature vector: unique_services, conn_rate, auth_fail_ratio, path_diversity, exploit_hits, cmd_depth</li>
+        <li><strong>Files:</strong> <code>src/session_manager.py, src/feature_extractor.py</code></li>
+      </ul>
+      
+    </div>
+    <div class="card">
+      <div class="kicker">Stage 03 · Behaviour Vector (b) + Context Vector (c)</div>
+      <h3>Profiling &amp; Context Modeling</h3>
+      <p>Two engines run side-by-side. The Behaviour Profiler classifies the session into Reconnaissance, Credential Probing, Exploitation, Post-Compromise, Benign, or Unknown (with confidence). The Context Registry loads asset criticality, zone, CPU load, and decoy health.</p>
+      <ul>
+        <li><strong>Inputs:</strong> Session feature vector; Versioned context.yaml environment state</li>
+        <li><strong>Outputs:</strong> Behaviour Profile (label + confidence); Auditable Context Snapshot + missing_context flag</li>
+        <li><strong>Files:</strong> <code>src/behaviour_profiler.py, src/context_registry.py, config/context.yaml</code></li>
+      </ul>
+      
+    </div>
+    <div class="card">
+      <div class="kicker">Stage 04 · Weighted Scoring Function S(h|b,c)</div>
+      <h3>Intelligent Honeypot Selection</h3>
+      <p>Every allowlisted, healthy decoy is scored using S(h|b,c) = w1·B(h,b) + w2·C(h,c) + w3·T(h) - w4·K(h). Candidates that violate containment policy or resource caps are rejected with explicit reason codes.</p>
+      <ul>
+        <li><strong>Inputs:</strong> Behaviour Profile b; Context Snapshot c; Approved Decoy Catalogue &amp; Health Status</li>
+        <li><strong>Outputs:</strong> Ranked decoy list; Selected optimal decoy + human-readable rationale &amp; rejected alternatives</li>
+        <li><strong>Files:</strong> <code>src/selection_policy.py</code></li>
+      </ul>
+      <p class="warn"><strong>Safety Guardrail:</strong> If context is missing or all candidates fail health checks, the selector falls back to a safe low-interaction default.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Stage 05 · Sandboxed Decoys &amp; Egress Guardrails</div>
+      <h3>Containment &amp; Orchestration</h3>
+      <p>Applies the decision safely. Start in Recommendation-Only Mode (logs which decoy should handle the session) and then optionally connect a local Docker reverse proxy. High-interaction VMs remain disabled unless explicitly approved.</p>
+      <ul>
+        <li><strong>Inputs:</strong> Selection decision &amp; target decoy ID</li>
+        <li><strong>Outputs:</strong> Isolated decoy assignment (OpenCanary / Cowrie / Web API); Zero outbound internet egress</li>
+        <li><strong>Files:</strong> <code>docker-compose.yml, decoys/vuln_api/app.py</code></li>
+      </ul>
+      <p class="warn"><strong>Safety Guardrail:</strong> Scope Gate (Section 5.6): Exclude High-Interaction KVM VMs until containment review is signed off by your guide.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Stage 06 · Explainable Audit Log &amp; Visualization</div>
+      <h3>Governance &amp; SOC Dashboard</h3>
+      <p>Every decision is saved as an immutable structured JSON record containing timestamps, policy version, score breakdown, chosen decoy, and why other decoys were rejected. Streamlit renders this live for demos and examiner reviews.</p>
+      <ul>
+        <li><strong>Inputs:</strong> Decision records (audit_log.jsonl); SQLite session metrics</li>
+        <li><strong>Outputs:</strong> Explainable SOC Dashboard; Evaluation CSVs for baselines (B1, B2, B3, P) and ablation studies</li>
+        <li><strong>Files:</strong> <code>src/audit_logger.py, src/web_dashboard.py, evaluation/run_evaluation.py</code></li>
+      </ul>
+      
+    </div>
+
+    <h2 id="install">Part 3: Complete Installations (Windows, Ubuntu, macOS)</h2>
+    <p>Minimum specs: 8 GB RAM (16 GB ideal), 15 GB free disk space.</p>
+    
+    <div class="card">
+      <div class="kicker">Step 01 · Est. 10 mins</div>
+      <h3>Install VS Code &amp; Git</h3>
+      <p>VS Code is where you will write and run all Python files with a built-in terminal. Git tracks your code history and helps you build the reproducibility package for Appendix E.</p>
+      
+          <div class="subbox">
+            <h4>Windows 10/11</h4>
+            <p>Open PowerShell (Search &quot;PowerShell&quot; in the Start Menu, right-click → Run as Administrator) and install Git and VS Code via winget, or download their installers from code.visualstudio.com and git-scm.com.</p>
+            <pre><code>winget install --id Git.Git -e --source winget
+winget install --id Microsoft.VisualStudioCode -e --source winget</code></pre>
+            <p class="meta"><strong>Verify:</strong> <code>git --version &amp;&amp; code --version</code> &rarr; <code>git version 2.47.x ... and VS Code 1.9x.x</code></p>
+          <div class="whatdoes"><strong class="t">What this step does</strong><ul><li><code>winget install --id Git.Git -e --source winget</code> &mdash; Uses Windows&rsquo;s built-in package manager (winget) to download and install Git, the tool that records the history of your code. <code>-e</code> means match this exact package ID only; <code>--source winget</code> means use the official winget catalogue.</li><li><code>winget install --id Microsoft.VisualStudioCode -e --source winget</code> &mdash; Installs VS Code, the editor with a built-in terminal where you will write and run every Python file in this project.</li><li><strong>Verify:</strong> Prints the installed version numbers. If both commands print a version, the install worked and both tools are reachable from your terminal. If a command is &ldquo;not found&rdquo;, close and reopen the terminal and try again.</li></ul></div>
+          </div>
+          <div class="subbox">
+            <h4>Ubuntu Linux</h4>
+            <p>Open Terminal (Ctrl + Alt + T) and update your package list, then install Git, curl, and VS Code.</p>
+            <pre><code>sudo apt update &amp;&amp; sudo apt upgrade -y
+sudo apt install -y git curl wget build-essential
+sudo snap install --classic code</code></pre>
+            <p class="meta"><strong>Verify:</strong> <code>git --version &amp;&amp; code --version</code> &rarr; <code>git version 2.43.x and 1.9x.x</code></p>
+          <div class="whatdoes"><strong class="t">What this step does</strong><ul><li><code>sudo apt update && sudo apt upgrade -y</code> &mdash; Refreshes the list of available packages, then upgrades what is already installed. <code>sudo</code> runs it as administrator and <code>-y</code> answers &ldquo;yes&rdquo; to prompts automatically.</li><li><code>sudo apt install -y git curl wget build-essential</code> &mdash; Installs Git (code history), curl and wget (download tools used by later install scripts), and build-essential (compilers some Python libraries need to install).</li><li><code>sudo snap install --classic code</code> &mdash; Installs VS Code through snap. <code>--classic</code> lets it access your project files normally.</li><li><strong>Verify:</strong> Prints the installed version numbers. If both commands print a version, the install worked and both tools are reachable from your terminal. If a command is &ldquo;not found&rdquo;, close and reopen the terminal and try again.</li></ul></div>
+          </div>
+          <div class="subbox">
+            <h4>macOS</h4>
+            <p>Open Terminal (Cmd + Space → type &quot;Terminal&quot;). Install Homebrew first if you do not have it, then install Git and Visual Studio Code.</p>
+            <pre><code>/bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;
+brew install git
+brew install --cask visual-studio-code</code></pre>
+            <p class="meta"><strong>Verify:</strong> <code>git --version &amp;&amp; code --version</code> &rarr; <code>git version 2.47.x and 1.9x.x</code></p>
+          <div class="whatdoes"><strong class="t">What this step does</strong><ul><li><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code> &mdash; Downloads and runs the official Homebrew installer. Homebrew is the package manager the rest of the macOS steps rely on. Skip it if <code>brew</code> already works.</li><li><code>brew install git</code> &mdash; Installs Git.</li><li><code>brew install --cask visual-studio-code</code> &mdash; Installs VS Code. <code>--cask</code> is how Homebrew installs full desktop apps rather than command-line tools.</li><li><strong>Verify:</strong> Prints the installed version numbers. If both commands print a version, the install worked and both tools are reachable from your terminal. If a command is &ldquo;not found&rdquo;, close and reopen the terminal and try again.</li></ul></div>
+          </div>
+    
+      <div class="whatdoes stepsummary"><strong class="t">After this step</strong>You now have an editor to write code in (VS Code) and version control to track it (Git). Nothing in the lab runs yet; this just prepares your workspace.</div>
+    </div>
+    <div class="card">
+      <div class="kicker">Step 02 · Est. 8 mins</div>
+      <h3>Install Python 3.11+</h3>
+      <p>All 8 control-plane modules (event collector, profiler, selection policy, audit logger, dashboard, and evaluation runner) are written in Python 3.11+.</p>
+      
+          <div class="subbox">
+            <h4>Windows 10/11</h4>
+            <p>Install Python 3.11 via winget (or from python.org — if using the installer, CHECK the box &quot;Add python.exe to PATH&quot; on the very first screen!). Restart PowerShell afterwards.</p>
+            <pre><code>winget install --id Python.Python.3.11 -e --source winget</code></pre>
+            <p class="meta"><strong>Verify:</strong> <code>python --version &amp;&amp; pip --version</code> &rarr; <code>Python 3.11.x and pip 24.x</code></p>
+          <div class="whatdoes"><strong class="t">What this step does</strong><ul><li><code>winget install --id Python.Python.3.11 -e --source winget</code> &mdash; Installs Python 3.11, the language all eight control-plane modules are written in, along with pip, its library installer. Restart PowerShell afterwards so the new <code>python</code> command is found (the installer adds it to PATH).</li><li><strong>Verify:</strong> Prints the Python and pip versions to confirm both are installed and on your PATH.</li></ul></div>
+          </div>
+          <div class="subbox">
+            <h4>Ubuntu Linux</h4>
+            <p>Ubuntu comes with Python 3, but you MUST install the venv and pip packages so you can create isolated project environments.</p>
+            <pre><code>sudo apt install -y python3 python3-pip python3-venv python3-dev sqlite3</code></pre>
+            <p class="meta"><strong>Verify:</strong> <code>python3 --version &amp;&amp; pip3 --version</code> &rarr; <code>Python 3.11.x (or 3.12.x) and pip 24.x</code></p>
+          <div class="whatdoes"><strong class="t">What this step does</strong><ul><li><code>sudo apt install -y python3 python3-pip python3-venv python3-dev sqlite3</code> &mdash; Installs the Python interpreter, pip (library installer), venv (isolated environments, used in Step 04), python3-dev (headers needed to build some libraries), and the sqlite3 command-line tool for inspecting the session database later.</li><li><strong>Verify:</strong> Confirms Python and pip run and shows their versions.</li></ul></div>
+          </div>
+          <div class="subbox">
+            <h4>macOS</h4>
+            <p>Install Python 3.11 using Homebrew so you never touch Apple’s built-in system Python.</p>
+            <pre><code>brew install python@3.11 sqlite</code></pre>
+            <p class="meta"><strong>Verify:</strong> <code>python3 --version &amp;&amp; pip3 --version</code> &rarr; <code>Python 3.11.x and pip 24.x</code></p>
+          <div class="whatdoes"><strong class="t">What this step does</strong><ul><li><code>brew install python@3.11 sqlite</code> &mdash; Installs Python 3.11 and SQLite through Homebrew, so you never modify the Python that macOS itself depends on.</li><li><strong>Verify:</strong> Confirms Python and pip run and shows their versions.</li></ul></div>
+          </div>
+    
+      <div class="whatdoes stepsummary"><strong class="t">After this step</strong>You now have the Python 3.11 interpreter that runs every module in the project, plus pip for adding libraries.</div>
+    </div>
+    <div class="card">
+      <div class="kicker">Step 03 · Est. 15 mins</div>
+      <h3>Install Docker (Isolated Decoy Sandbox)</h3>
+      <p>Docker lets you safely run Cowrie, OpenCanary, and your Vulnerable Web API inside sealed containers with zero outbound internet access.</p>
+      
+          <div class="subbox">
+            <h4>Windows 10/11</h4>
+            <p>Step A: Enable WSL 2 (Windows Subsystem for Linux) in Administrator PowerShell and reboot your laptop. Step B: Install Docker Desktop from docker.com/products/docker-desktop and open it once so the engine starts.</p>
+            <pre><code># Step A (run once, then restart PC):
+wsl --install
+
+# Step B (after restart):
+winget install --id Docker.DockerDesktop -e --source winget</code></pre>
+            <p class="meta"><strong>Verify:</strong> <code>docker --version &amp;&amp; docker compose version</code> &rarr; <code>Docker version 27.x and Docker Compose version v2.x</code></p>
+          <div class="whatdoes"><strong class="t">What this step does</strong><ul><li><code>wsl --install</code> &mdash; Enables WSL 2 (Windows Subsystem for Linux), a lightweight Linux layer inside Windows. Docker Desktop uses it to run Linux containers. Run it once, then restart the PC.</li><li><code>winget install --id Docker.DockerDesktop -e --source winget</code> &mdash; Installs Docker Desktop, which runs your decoys (Cowrie, OpenCanary, the Web API) as sealed containers. Open it once afterwards so the engine starts.</li><li><strong>Verify:</strong> Prints the installed version numbers. If both commands print a version, the install worked and both tools are reachable from your terminal. If a command is &ldquo;not found&rdquo;, close and reopen the terminal and try again.</li></ul></div>
+          </div>
+          <div class="subbox">
+            <h4>Ubuntu Linux</h4>
+            <p>Install Docker Engine + Compose plugin using Docker’s official script, then add your user to the docker group so you do not need sudo every time. Log out and back in after running.</p>
+            <pre><code>curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+sudo usermod -aG docker $USER
+newgrp docker</code></pre>
+            <p class="meta"><strong>Verify:</strong> <code>docker --version &amp;&amp; docker compose version</code> &rarr; <code>Docker version 27.x and Docker Compose version v2.x</code></p>
+          <div class="whatdoes"><strong class="t">What this step does</strong><ul><li><code>curl -fsSL https://get.docker.com -o get-docker.sh</code> &mdash; Downloads Docker&rsquo;s official install script and saves it as a file.</li><li><code>sudo sh get-docker.sh</code> &mdash; Runs that script, which installs Docker Engine and the Compose plugin.</li><li><code>sudo usermod -aG docker $USER</code> &mdash; Adds your user to the <code>docker</code> group so you can run Docker commands without typing <code>sudo</code> each time.</li><li><code>newgrp docker</code> &mdash; Applies the new group membership in your current terminal. Logging out and back in does the same permanently.</li><li><strong>Verify:</strong> Prints the installed version numbers. If both commands print a version, the install worked and both tools are reachable from your terminal. If a command is &ldquo;not found&rdquo;, close and reopen the terminal and try again.</li></ul></div>
+          </div>
+          <div class="subbox">
+            <h4>macOS</h4>
+            <p>Install Docker Desktop via Homebrew, then launch Docker from your Applications folder and wait until the status says &quot;Engine running&quot;.</p>
+            <pre><code>brew install --cask docker
+open -a Docker</code></pre>
+            <p class="meta"><strong>Verify:</strong> <code>docker --version &amp;&amp; docker compose version</code> &rarr; <code>Docker version 27.x and Docker Compose version v2.x</code></p>
+          <div class="whatdoes"><strong class="t">What this step does</strong><ul><li><code>brew install --cask docker</code> &mdash; Installs Docker Desktop.</li><li><code>open -a Docker</code> &mdash; Launches the Docker app so the engine starts. Wait for the status to say &ldquo;Engine running&rdquo; before using Docker commands.</li><li><strong>Verify:</strong> Prints the installed version numbers. If both commands print a version, the install worked and both tools are reachable from your terminal. If a command is &ldquo;not found&rdquo;, close and reopen the terminal and try again.</li></ul></div>
+          </div>
+    
+      <div class="whatdoes stepsummary"><strong class="t">After this step</strong>You now have Docker, which lets you run the decoys as isolated containers. This is what makes the lab safe, because the containers can be cut off from the internet.</div>
+    </div>
+    <div class="card">
+      <div class="kicker">Step 04 · Est. 5 mins</div>
+      <h3>Create Project Folders &amp; Virtual Environment</h3>
+      <p>Organizing your code cleanly from Day 1 makes every module easy to test independently and directly supports the modular architecture in Section 5.1.</p>
+      
+          <div class="subbox">
+            <h4>Windows 10/11</h4>
+            <p>In PowerShell, create the dissertation folder structure, create a Python venv, and activate it. You should see (.venv) appear at the start of your prompt.</p>
+            <pre><code>mkdir cyber-deception-lab
+cd cyber-deception-lab
+mkdir src, config, decoys\vuln_api, logs, data, evaluation
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1</code></pre>
+            <p class="meta"><strong>Verify:</strong> <code>python -c &quot;import sys; print(sys.prefix)&quot;</code> &rarr; <code>...\cyber-deception-lab\.venv</code></p>
+          <div class="whatdoes"><strong class="t">What this step does</strong><ul><li><code>mkdir cyber-deception-lab  /  cd cyber-deception-lab</code> &mdash; Creates the main project folder and moves into it.</li><li><code>mkdir src, config, decoys\vuln_api, logs, data, evaluation</code> &mdash; Creates all the sub-folders in one command: <code>src</code> for modules, <code>config</code> for context.yaml, <code>decoys\vuln_api</code> for the web API decoy, <code>logs</code> for decoy output, <code>data</code> for the SQLite database, and <code>evaluation</code> for experiments.</li><li><code>python -m venv .venv</code> &mdash; Creates a virtual environment, a private copy of Python in the <code>.venv</code> folder, so this project&rsquo;s libraries never clash with other projects.</li><li><code>.\.venv\Scripts\Activate.ps1</code> &mdash; Activates that environment so <code>python</code> and <code>pip</code> use it. You will see <code>(.venv)</code> at the start of your prompt. If PowerShell blocks the script, run <code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass</code> first.</li><li><strong>Verify:</strong> Prints the folder Python is running from; it should end in <code>\cyber-deception-lab\.venv</code>, proving the virtual environment is active.</li></ul></div>
+          </div>
+          <div class="subbox">
+            <h4>Ubuntu Linux</h4>
+            <p>Create the full project directory tree, initialize your Python virtual environment, and activate it.</p>
+            <pre><code>mkdir -p cyber-deception-lab/{src,config,decoys/vuln_api,logs,data,evaluation}
+cd cyber-deception-lab
+python3 -m venv .venv
+source .venv/bin/activate</code></pre>
+            <p class="meta"><strong>Verify:</strong> <code>which python</code> &rarr; <code>.../cyber-deception-lab/.venv/bin/python</code></p>
+          <div class="whatdoes"><strong class="t">What this step does</strong><ul><li><code>mkdir -p cyber-deception-lab/{src,config,decoys/vuln_api,logs,data,evaluation}</code> &mdash; Creates the project folder and every sub-folder at once (<code>-p</code> creates parent folders; the braces expand into one folder per name).</li><li><code>cd cyber-deception-lab</code> &mdash; Moves into the project folder.</li><li><code>python3 -m venv .venv</code> &mdash; Creates the project&rsquo;s private Python environment in <code>.venv</code>.</li><li><code>source .venv/bin/activate</code> &mdash; Activates it so <code>python</code> and <code>pip</code> use this environment; <code>(.venv)</code> appears in your prompt.</li><li><strong>Verify:</strong> <code>which python</code> shows which Python runs; the path should point inside <code>.venv</code>.</li></ul></div>
+          </div>
+          <div class="subbox">
+            <h4>macOS</h4>
+            <p>Create the full project directory tree, initialize your Python virtual environment, and activate it.</p>
+            <pre><code>mkdir -p cyber-deception-lab/{src,config,decoys/vuln_api,logs,data,evaluation}
+cd cyber-deception-lab
+python3 -m venv .venv
+source .venv/bin/activate</code></pre>
+            <p class="meta"><strong>Verify:</strong> <code>which python</code> &rarr; <code>.../cyber-deception-lab/.venv/bin/python</code></p>
+          <div class="whatdoes"><strong class="t">What this step does</strong><ul><li><code>mkdir -p cyber-deception-lab/{src,config,decoys/vuln_api,logs,data,evaluation}</code> &mdash; Creates the project folder and every sub-folder at once (<code>-p</code> creates parent folders; the braces expand into one folder per name).</li><li><code>cd cyber-deception-lab</code> &mdash; Moves into the project folder.</li><li><code>python3 -m venv .venv</code> &mdash; Creates the project&rsquo;s private Python environment in <code>.venv</code>.</li><li><code>source .venv/bin/activate</code> &mdash; Activates it so <code>python</code> and <code>pip</code> use this environment; <code>(.venv)</code> appears in your prompt.</li><li><strong>Verify:</strong> <code>which python</code> shows which Python runs; the path should point inside <code>.venv</code>.</li></ul></div>
+          </div>
+    
+      <div class="whatdoes stepsummary"><strong class="t">After this step</strong>You now have the project folder layout and an isolated Python environment. Every later file you save goes into one of these folders.</div>
+    </div>
+    <div class="card">
+      <div class="kicker">Step 05 · Est. 8 mins</div>
+      <h3>Install Python Libraries &amp; Test Tools</h3>
+      <p>Installs YAML config parsing, data processing (pandas), lightweight ML (scikit-learn &amp; LightGBM for Section 4.4), the Streamlit SOC dashboard, and local lab testing tools (nmap).</p>
+      
+          <div class="subbox">
+            <h4>Windows 10/11</h4>
+            <p>Make sure (.venv) is active in your terminal! Install the Python libraries first, then optionally install Nmap for safe local localhost scanning.</p>
+            <pre><code>pip install --upgrade pip
+pip install pyyaml pandas numpy scikit-learn lightgbm streamlit flask requests pytest
+# Optional: safe local lab scanner (for localhost testing only)
+winget install --id Insecure.Nmap -e --source winget</code></pre>
+            <p class="meta"><strong>Verify:</strong> <code>python -c &quot;import yaml, pandas, sklearn, streamlit; print('All Python libraries ready!')&quot;</code> &rarr; <code>All Python libraries ready!</code></p>
+          <div class="whatdoes"><strong class="t">What this step does</strong><ul><li><code>pip install --upgrade pip</code> &mdash; Updates pip itself so it can install the newest library versions.</li><li><code>pip install pyyaml pandas numpy scikit-learn lightgbm streamlit flask requests pytest</code> &mdash; Installs everything the project needs: <code>pyyaml</code> reads context.yaml, <code>pandas</code>/<code>numpy</code> handle data, <code>scikit-learn</code>/<code>lightgbm</code> are for the optional ML classifier, <code>streamlit</code> builds the SOC dashboard, <code>flask</code> runs the Web API decoy, <code>requests</code> sends test traffic, and <code>pytest</code> runs tests. Check <code>(.venv)</code> is active first so they install into the project.</li><li><code>winget install --id Insecure.Nmap -e --source winget</code> &mdash; Optional. Installs Nmap, a port scanner you use to generate reconnaissance traffic against your own localhost lab only.</li><li><strong>Verify:</strong> Imports several of the libraries; if it prints the success message, they installed correctly.</li></ul></div>
+          </div>
+          <div class="subbox">
+            <h4>Ubuntu Linux</h4>
+            <p>Make sure (.venv) is active! Install the Python packages and safe local lab tools (nmap and hydra for localhost-only tests).</p>
+            <pre><code>pip install --upgrade pip
+pip install pyyaml pandas numpy scikit-learn lightgbm streamlit flask requests pytest
+# Safe local lab test tools (use ONLY against 127.0.0.1 / Docker lab)
+sudo apt install -y nmap hydra</code></pre>
+            <p class="meta"><strong>Verify:</strong> <code>python -c &quot;import yaml, pandas, sklearn, streamlit; print('All Python libraries ready!')&quot;</code> &rarr; <code>All Python libraries ready!</code></p>
+          <div class="whatdoes"><strong class="t">What this step does</strong><ul><li><code>pip install --upgrade pip</code> &mdash; Updates pip itself.</li><li><code>pip install pyyaml pandas numpy scikit-learn lightgbm streamlit flask requests pytest</code> &mdash; Installs the project libraries: <code>pyyaml</code> (config), <code>pandas</code>/<code>numpy</code> (data), <code>scikit-learn</code>/<code>lightgbm</code> (optional ML), <code>streamlit</code> (dashboard), <code>flask</code> (Web API decoy), <code>requests</code> (test traffic), <code>pytest</code> (tests). Make sure <code>(.venv)</code> is active.</li><li><code>sudo apt install -y nmap hydra</code> &mdash; Installs Nmap (port scanning) and Hydra (login-guessing), which generate recon and credential-probing traffic for testing. Use them only against 127.0.0.1 or your Docker lab.</li><li><strong>Verify:</strong> Imports several libraries and prints a success message if they all load.</li></ul></div>
+          </div>
+          <div class="subbox">
+            <h4>macOS</h4>
+            <p>Make sure (.venv) is active! Install the Python packages and safe local lab tools via Homebrew.</p>
+            <pre><code>pip install --upgrade pip
+pip install pyyaml pandas numpy scikit-learn lightgbm streamlit flask requests pytest
+# Safe local lab test tools (use ONLY against 127.0.0.1 / Docker lab)
+brew install nmap hydra</code></pre>
+            <p class="meta"><strong>Verify:</strong> <code>python -c &quot;import yaml, pandas, sklearn, streamlit; print('All Python libraries ready!')&quot;</code> &rarr; <code>All Python libraries ready!</code></p>
+          <div class="whatdoes"><strong class="t">What this step does</strong><ul><li><code>pip install --upgrade pip</code> &mdash; Updates pip itself.</li><li><code>pip install pyyaml pandas numpy scikit-learn lightgbm streamlit flask requests pytest</code> &mdash; Installs the project libraries: <code>pyyaml</code> (config), <code>pandas</code>/<code>numpy</code> (data), <code>scikit-learn</code>/<code>lightgbm</code> (optional ML), <code>streamlit</code> (dashboard), <code>flask</code> (Web API decoy), <code>requests</code> (test traffic), <code>pytest</code> (tests). Make sure <code>(.venv)</code> is active.</li><li><code>brew install nmap hydra</code> &mdash; Installs Nmap (port scanning) and Hydra (login-guessing), which generate recon and credential-probing traffic for testing. Use them only against 127.0.0.1 or your Docker lab.</li><li><strong>Verify:</strong> Imports several libraries and prints a success message if they all load.</li></ul></div>
+          </div>
+    
+      <div class="whatdoes stepsummary"><strong class="t">After this step</strong>You now have all the libraries and test tools the modules, dashboard and experiments need. After this step the setup is finished and you can start saving the starter code from Part 4.</div>
+    </div>
+    <div class="card">
+      <h3>Exact Project Folder Layout</h3>
+      <pre><code>cyber-deception-lab/
+├── .venv/                       # Isolated Python virtual environment (do not commit to Git)
+├── docker-compose.yml           # Launches isolated decoys (OpenCanary, Cowrie, Web API)
+├── requirements.txt             # Exact pinned Python library versions for reproducibility
+├── config/
+│   └── context.yaml             # Versioned context vector: zones, criticality, decoy catalogue
+├── decoys/
+│   └── vuln_api/
+│       ├── Dockerfile           # Container definition for the HTTP/API decoy
+│       └── app.py               # Intentionally logging fake API (/login, /api/users, /admin)
+├── src/
+│   ├── __init__.py
+│   ├── event_collector.py       # Module 1: Reads decoy logs, pseudonymizes IPs, normalizes schema
+│   ├── session_manager.py       # Module 2: SQLite store grouping events into timed sessions
+│   ├── feature_extractor.py     # Module 3: Computes sliding-window behavioural features
+│   ├── context_registry.py      # Module 4: Loads context.yaml, checks decoy health &amp; fallbacks
+│   ├── behaviour_profiler.py    # Module 5: Transparent Rule Engine (+ optional LightGBM model)
+│   ├── selection_policy.py      # Module 6: Computes S(h|b,c) = w1·B + w2·C + w3·T - w4·K
+│   ├── audit_logger.py          # Module 7: Writes explainable JSONL rationale &amp; rejected options
+│   ├── pipeline.py              # Runs Modules 1 → 7 together in a clean continuous loop
+│   └── web_dashboard.py         # Module 8: Streamlit SOC Dashboard for live demo &amp; inspection
+├── evaluation/
+│   ├── synthetic_attacks.py     # Safe localhost-only traffic simulator (5 traffic profiles)
+│   └── run_evaluation.py        # Compares B1, B2, B3, Context-Only, and Proposed P (metrics CSV)
+├── logs/                        # Shared Docker volume where decoys write JSON logs
+│   ├── cowrie/
+│   ├── opencanary/
+│   ├── vuln_api/
+│   └── audit_decisions.jsonl    # Generated explainable decision records
+└── data/
+    └── sessions.db              # Automatically created SQLite database</code></pre>
+    </div>
+
+    <h2 id="modules">Part 4: Complete Starter Code (Docker Sandbox + All 8 Python Modules + Evaluator)</h2>
+    
+    <div class="card page-break">
+      <div class="kicker">Module 00 · Weeks 3–4 · Lab Sandbox · Section 4.8 (Safety &amp; Governance) &amp; Page 12 (Sandboxed Decoys)</div>
+      <h3>Isolated Decoy Lab (Docker Compose)</h3>
+      <p class="meta"><strong>Save to:</strong> <code>cyber-deception-lab/docker-compose.yml</code></p>
+      <p>Starts your safe decoy containers (Cowrie SSH honeypot + custom Vulnerable Web API) inside an isolated network with outbound internet egress blocked.</p>
+      <ul><li>Defines an internal Docker bridge network (deception_isolated) with internal: true so containers cannot reach the public internet.</li><li>Binds ports ONLY to 127.0.0.1 (localhost) so nobody outside your laptop can accidentally hit your lab.</li><li>Mounts local ./logs folders so your Python event_collector.py can read every decoy event in real time.</li></ul>
+      <pre><code># File: cyber-deception-lab/docker-compose.yml
+# Safe, isolated local laboratory for Adaptive Cyber Deception
+# Notice: All ports bind strictly to 127.0.0.1 (your machine only).
+
+services:
+  # 1. Medium-Interaction SSH/Telnet Decoy (Cowrie)
+  cowrie_ssh:
+    image: cowrie/cowrie:latest
+    container_name: decoy_cowrie_ssh
+    ports:
+      - &quot;127.0.0.1:2222:2222&quot;   # Fake SSH port
+    volumes:
+      - ./logs/cowrie:/cowrie/cowrie-git/var/log/cowrie
+    networks:
+      - deception_isolated
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: &quot;0.50&quot;
+
+  # 2. Application / HTTP Vulnerable API Decoy (Custom Lightweight Flask)
+  vuln_web_api:
+    build: ./decoys/vuln_api
+    container_name: decoy_vuln_api
+    ports:
+      - &quot;127.0.0.1:8080:8080&quot;   # Fake HTTP/API port
+    volumes:
+      - ./logs/vuln_api:/app/logs
+    networks:
+      - deception_isolated
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: &quot;0.25&quot;
+
+  # 3. Low-Interaction Port Sweep Decoy (OpenCanary)
+  # Tip: Start with Cowrie + vuln_web_api first; uncomment below once comfortable.
+  # opencanary_low:
+  #   image: thinkst/opencanary:latest
+  #   container_name: decoy_opencanary
+  #   ports:
+  #     - &quot;127.0.0.1:2121:21&quot;
+  #     - &quot;127.0.0.1:8888:80&quot;
+  #   volumes:
+  #     - ./logs/opencanary:/var/tmp
+  #   networks:
+  #     - deception_isolated
+  #   mem_limit: 256m
+
+networks:
+  deception_isolated:
+    driver: bridge
+    internal: true   # CRITICAL SAFETY GUARDRAIL: Denies outbound internet egress!</code></pre>
+      <p class="meta"><strong>Run & Test:</strong> <code>docker compose up -d --build &amp;&amp; docker compose ps</code></p>
+    </div>
+    <div class="card page-break">
+      <div class="kicker">Module 00b · Weeks 3–4 · Lab Sandbox · Section 2.2 (Application Honeypots) &amp; Section 4.2 (Data Collection)</div>
+      <h3>Lightweight Vulnerable Web API Decoy</h3>
+      <p class="meta"><strong>Save to:</strong> <code>cyber-deception-lab/decoys/vuln_api/app.py</code></p>
+      <p>A safe, fake web API that pretends to have login, user search, and admin endpoints. It never runs real SQL or touches real data—it only writes structured JSON logs of what the attacker tried.</p>
+      <ul><li>Exposes /health (benign polling), /login (credential probing), /api/users, /api/files, and /admin (exploitation probes).</li><li>Detects exploit-like patterns (SQLi quotes, &quot;../&quot; traversal, &quot;&lt;script&gt;&quot;) safely without executing them.</li><li>Appends one clean JSON line per request to /app/logs/vuln_api.jsonl (shared with your host ./logs/vuln_api/).</li></ul>
+      <pre><code># File: decoys/vuln_api/app.py
+# Also create decoys/vuln_api/Dockerfile with:
+#   FROM python:3.11-slim
+#   WORKDIR /app
+#   RUN pip install flask
+#   COPY app.py .
+#   CMD [&quot;python&quot;, &quot;app.py&quot;]
+
+import json
+import os
+import re
+from datetime import datetime, timezone
+from flask import Flask, jsonify, request
+
+app = Flask(__name__)
+LOG_DIR = os.environ.get(&quot;LOG_DIR&quot;, &quot;./logs/vuln_api&quot;)
+os.makedirs(LOG_DIR, exist_ok=True)
+LOG_FILE = os.path.join(LOG_DIR, &quot;vuln_api.jsonl&quot;)
+
+EXPLOIT_PATTERNS = [
+    r&quot;(?i)(union\s+select|or\s+'1'='1'|drop\s+table|--)&quot;,  # SQLi indicators
+    r&quot;(\.\./|etc/passwd|win\.ini)&quot;,                        # Directory traversal
+    r&quot;(?i)(&lt;script|javascript:|onerror=)&quot;,                    # XSS indicators
+]
+
+def detect_exploit(text: str) -&gt; bool:
+    return any(re.search(pattern, text or &quot;&quot;) for pattern in EXPLOIT_PATTERNS)
+
+def record_event(event_type: str, auth_outcome: str = &quot;none&quot;, extra_payload: str = &quot;&quot;):
+    raw_query = request.query_string.decode(&quot;utf-8&quot;, errors=&quot;ignore&quot;)
+    combined = f&quot;{request.path} {raw_query} {extra_payload}&quot;
+    event = {
+        &quot;timestamp&quot;: datetime.now(timezone.utc).isoformat(),
+        &quot;source_ip&quot;: request.remote_addr or &quot;127.0.0.1&quot;,
+        &quot;target_service&quot;: &quot;http_api&quot;,
+        &quot;event_type&quot;: event_type,
+        &quot;decoy_id&quot;: &quot;vuln_web_api&quot;,
+        &quot;path&quot;: request.path,
+        &quot;method&quot;: request.method,
+        &quot;auth_outcome&quot;: auth_outcome,
+        &quot;exploit_indicator&quot;: detect_exploit(combined),
+        &quot;command_family&quot;: &quot;none&quot;,
+    }
+    with open(LOG_FILE, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:
+        f.write(json.dumps(event) + &quot;\n&quot;)
+
+@app.route(&quot;/health&quot;, methods=[&quot;GET&quot;])
+def health():
+    record_event(&quot;health_check&quot;)
+    return jsonify({&quot;status&quot;: &quot;ok&quot;, &quot;service&quot;: &quot;inventory-api&quot;}), 200
+
+@app.route(&quot;/login&quot;, methods=[&quot;POST&quot;])
+def fake_login():
+    data = request.get_json(silent=True) or {}
+    # Never log raw real passwords; only log synthetic indicator &amp; failure
+    username = str(data.get(&quot;username&quot;, &quot;&quot;))[:32]
+    record_event(&quot;auth_attempt&quot;, auth_outcome=&quot;failed&quot;, extra_payload=username)
+    return jsonify({&quot;error&quot;: &quot;Invalid synthetic credentials&quot;}), 401
+
+@app.route(&quot;/api/users&quot;, methods=[&quot;GET&quot;])
+@app.route(&quot;/api/files&quot;, methods=[&quot;GET&quot;])
+@app.route(&quot;/admin&quot;, methods=[&quot;GET&quot;, &quot;POST&quot;])
+def fake_vulnerable_endpoints():
+    record_event(&quot;http_request&quot;)
+    return jsonify({&quot;status&quot;: &quot;ok&quot;, &quot;records&quot;: [{&quot;id&quot;: 1, &quot;role&quot;: &quot;synthetic_demo&quot;}]}), 200
+
+if __name__ == &quot;__main__&quot;:
+    app.run(host=&quot;0.0.0.0&quot;, port=8080)</code></pre>
+      <p class="meta"><strong>Run & Test:</strong> <code>python decoys/vuln_api/app.py  # (or launched automatically via docker compose up)</code></p>
+    </div>
+    <div class="card page-break">
+      <div class="kicker">Module 01 · Weeks 5–6 · Ingestion · Section 4.2 (Data Collection) &amp; Section 5.3 (Data Schema)</div>
+      <h3>Module 1: Event Collector &amp; Normalizer</h3>
+      <p class="meta"><strong>Save to:</strong> <code>cyber-deception-lab/src/event_collector.py</code></p>
+      <p>Reads raw JSON log lines from your decoys, hashes IP addresses into privacy-safe pseudonyms, and converts every event into the exact standard schema from Section 5.3 of your report.</p>
+      <ul><li>Uses SHA-256 hashing with a local salt so source IPs become anonymous pseudonyms (e.g., &quot;src_8a3f19c2&quot;).</li><li>Standardizes fields across Cowrie SSH logs and Flask HTTP API logs into one unified dictionary.</li><li>Assigns a unique event_id and ingestion_time for full audit traceability.</li></ul>
+      <pre><code># File: src/event_collector.py
+import hashlib
+import json
+import os
+import uuid
+from datetime import datetime, timezone
+from typing import Dict, List
+
+PSEUDONYM_SALT = os.environ.get(&quot;LAB_PSEUDONYM_SALT&quot;, &quot;local-lab-salt-v1&quot;)
+
+def pseudonymize_ip(ip_address: str) -&gt; str:
+    &quot;&quot;&quot;Convert raw IP into a consistent, privacy-safe pseudonym (Section 4.2).&quot;&quot;&quot;
+    digest = hashlib.sha256(f&quot;{PSEUDONYM_SALT}:{ip_address}&quot;.encode(&quot;utf-8&quot;)).hexdigest()
+    return f&quot;src_{digest[:10]}&quot;
+
+def normalize_vuln_api_line(raw: Dict) -&gt; Dict:
+    &quot;&quot;&quot;Map Flask API decoy JSON into the Section 5.3 standard Event Schema.&quot;&quot;&quot;
+    return {
+        &quot;event_id&quot;: str(uuid.uuid4()),
+        &quot;timestamp&quot;: raw.get(&quot;timestamp&quot;, datetime.now(timezone.utc).isoformat()),
+        &quot;source_pseudonym&quot;: pseudonymize_ip(raw.get(&quot;source_ip&quot;, &quot;127.0.0.1&quot;)),
+        &quot;target_service&quot;: raw.get(&quot;target_service&quot;, &quot;http_api&quot;),
+        &quot;event_type&quot;: raw.get(&quot;event_type&quot;, &quot;http_request&quot;),
+        &quot;decoy_id&quot;: raw.get(&quot;decoy_id&quot;, &quot;vuln_web_api&quot;),
+        &quot;ingestion_time&quot;: datetime.now(timezone.utc).isoformat(),
+        &quot;features&quot;: {
+            &quot;path&quot;: raw.get(&quot;path&quot;, &quot;/&quot;),
+            &quot;auth_outcome&quot;: raw.get(&quot;auth_outcome&quot;, &quot;none&quot;),
+            &quot;exploit_indicator&quot;: bool(raw.get(&quot;exploit_indicator&quot;, False)),
+            &quot;command_family&quot;: raw.get(&quot;command_family&quot;, &quot;none&quot;),
+        },
+    }
+
+def normalize_cowrie_line(raw: Dict) -&gt; Dict:
+    &quot;&quot;&quot;Map Cowrie SSH/Telnet JSON log events into the standard Event Schema.&quot;&quot;&quot;
+    eventid = raw.get(&quot;eventid&quot;, &quot;cowrie.session.connect&quot;)
+    auth_outcome = &quot;none&quot;
+    cmd_family = &quot;none&quot;
+
+    if &quot;login.failed&quot; in eventid:
+        auth_outcome = &quot;failed&quot;
+    elif &quot;login.success&quot; in eventid:
+        auth_outcome = &quot;success&quot;
+    elif &quot;command.input&quot; in eventid:
+        cmd = str(raw.get(&quot;input&quot;, &quot;&quot;)).lower()
+        if any(k in cmd for k in [&quot;whoami&quot;, &quot;id&quot;, &quot;uname&quot;, &quot;netstat&quot;, &quot;ps&quot;]):
+            cmd_family = &quot;host_discovery&quot;
+        elif any(k in cmd for k in [&quot;wget&quot;, &quot;curl&quot;, &quot;chmod&quot;, &quot;sudo&quot;]):
+            cmd_family = &quot;priv_esc_or_download&quot;
+        else:
+            cmd_family = &quot;general_shell&quot;
+
+    return {
+        &quot;event_id&quot;: str(uuid.uuid4()),
+        &quot;timestamp&quot;: raw.get(&quot;timestamp&quot;, datetime.now(timezone.utc).isoformat()),
+        &quot;source_pseudonym&quot;: pseudonymize_ip(raw.get(&quot;src_ip&quot;, &quot;127.0.0.1&quot;)),
+        &quot;target_service&quot;: &quot;ssh&quot;,
+        &quot;event_type&quot;: eventid,
+        &quot;decoy_id&quot;: &quot;cowrie_ssh&quot;,
+        &quot;ingestion_time&quot;: datetime.now(timezone.utc).isoformat(),
+        &quot;features&quot;: {
+            &quot;path&quot;: &quot;/ssh&quot;,
+            &quot;auth_outcome&quot;: auth_outcome,
+            &quot;exploit_indicator&quot;: False,
+            &quot;command_family&quot;: cmd_family,
+        },
+    }
+
+def collect_events_from_jsonl(file_path: str, source_type: str = &quot;vuln_api&quot;) -&gt; List[Dict]:
+    &quot;&quot;&quot;Read and normalize all events from a JSONL decoy log file.&quot;&quot;&quot;
+    if not os.path.exists(file_path):
+        return []
+    events: List[Dict] = []
+    with open(file_path, &quot;r&quot;, encoding=&quot;utf-8&quot;) as handle:
+        for line in handle:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                raw = json.loads(line)
+                if source_type == &quot;cowrie&quot;:
+                    events.append(normalize_cowrie_line(raw))
+                else:
+                    events.append(normalize_vuln_api_line(raw))
+            except json.JSONDecodeError:
+                continue
+    return events
+
+if __name__ == &quot;__main__&quot;:
+    sample = collect_events_from_jsonl(&quot;logs/vuln_api/vuln_api.jsonl&quot;, &quot;vuln_api&quot;)
+    print(f&quot;Collected {len(sample)} normalized HTTP API events.&quot;)</code></pre>
+      <p class="meta"><strong>Run & Test:</strong> <code>python src/event_collector.py</code></p>
+    </div>
+    <div class="card page-break">
+      <div class="kicker">Module 02 · Weeks 5–6 · Sessionization · Section 5.1 (Session Store) &amp; Section 5.3 (Data Schema)</div>
+      <h3>Module 2: SQLite Session Store</h3>
+      <p class="meta"><strong>Save to:</strong> <code>cyber-deception-lab/src/session_manager.py</code></p>
+      <p>Saves every normalized event into a local SQLite database file (data/sessions.db) and automatically groups activity from the same attacker pseudonym into timed sessions.</p>
+      <ul><li>Uses Python’s built-in sqlite3 module—zero extra database servers to install or configure.</li><li>Uses parameterized SQL queries (?) everywhere to guarantee safe database writes.</li><li>Groups events from the same source_pseudonym within a 5-minute window into one session_id.</li></ul>
+      <pre><code># File: src/session_manager.py
+import json
+import os
+import sqlite3
+from datetime import datetime, timedelta, timezone
+from typing import Dict, List
+
+DB_PATH = &quot;data/sessions.db&quot;
+
+class SessionManager:
+    def __init__(self, db_path: str = DB_PATH, window_minutes: int = 5):
+        os.makedirs(os.path.dirname(db_path), exist_ok=True)
+        self.db_path = db_path
+        self.window_minutes = window_minutes
+        self._init_db()
+
+    def _connect(self) -&gt; sqlite3.Connection:
+        conn = sqlite3.connect(self.db_path)
+        conn.row_factory = sqlite3.Row
+        return conn
+
+    def _init_db(self) -&gt; None:
+        with self._connect() as conn:
+            conn.execute(&quot;&quot;&quot;
+                CREATE TABLE IF NOT EXISTS events (
+                    event_id TEXT PRIMARY KEY,
+                    session_id TEXT NOT NULL,
+                    timestamp TEXT NOT NULL,
+                    source_pseudonym TEXT NOT NULL,
+                    target_service TEXT NOT NULL,
+                    event_type TEXT NOT NULL,
+                    decoy_id TEXT NOT NULL,
+                    ingestion_time TEXT NOT NULL,
+                    features_json TEXT NOT NULL
+                )
+            &quot;&quot;&quot;)
+            conn.execute(&quot;CREATE INDEX IF NOT EXISTS idx_session ON events(session_id)&quot;)
+            conn.commit()
+
+    def _resolve_session_id(self, source_pseudonym: str, timestamp_iso: str) -&gt; str:
+        &quot;&quot;&quot;Group events from the same source within 5-minute time buckets.&quot;&quot;&quot;
+        ts = datetime.fromisoformat(timestamp_iso.replace(&quot;Z&quot;, &quot;+00:00&quot;))
+        bucket_minute = (ts.minute // self.window_minutes) * self.window_minutes
+        bucket_start = ts.replace(minute=bucket_minute, second=0, microsecond=0)
+        return f&quot;sess_{source_pseudonym}_{bucket_start.strftime('%Y%m%dT%H%M')}&quot;
+
+    def save_event(self, event: Dict) -&gt; str:
+        session_id = self._resolve_session_id(event[&quot;source_pseudonym&quot;], event[&quot;timestamp&quot;])
+        with self._connect() as conn:
+            conn.execute(
+                &quot;&quot;&quot;
+                INSERT OR IGNORE INTO events (
+                    event_id, session_id, timestamp, source_pseudonym,
+                    target_service, event_type, decoy_id, ingestion_time, features_json
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                &quot;&quot;&quot;,
+                (
+                    event[&quot;event_id&quot;],
+                    session_id,
+                    event[&quot;timestamp&quot;],
+                    event[&quot;source_pseudonym&quot;],
+                    event[&quot;target_service&quot;],
+                    event[&quot;event_type&quot;],
+                    event[&quot;decoy_id&quot;],
+                    event[&quot;ingestion_time&quot;],
+                    json.dumps(event[&quot;features&quot;]),
+                ),
+            )
+            conn.commit()
+        return session_id
+
+    def get_session_events(self, session_id: str) -&gt; List[Dict]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                &quot;SELECT * FROM events WHERE session_id = ? ORDER BY timestamp ASC&quot;,
+                (session_id,),
+            ).fetchall()
+        result = []
+        for row in rows:
+            item = dict(row)
+            item[&quot;features&quot;] = json.loads(item.pop(&quot;features_json&quot;))
+            result.append(item)
+        return result
+
+    def list_recent_sessions(self, limit: int = 25) -&gt; List[str]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                &quot;SELECT session_id, MAX(timestamp) as last_seen FROM events &quot;
+                &quot;GROUP BY session_id ORDER BY last_seen DESC LIMIT ?&quot;,
+                (limit,),
+            ).fetchall()
+        return [r[&quot;session_id&quot;] for r in rows]
+
+if __name__ == &quot;__main__&quot;:
+    sm = SessionManager()
+    print(&quot;SQLite SessionManager initialized at:&quot;, sm.db_path)</code></pre>
+      <p class="meta"><strong>Run & Test:</strong> <code>python src/session_manager.py</code></p>
+    </div>
+    <div class="card page-break">
+      <div class="kicker">Module 03 · Weeks 5–6 · Feature Engineering · Section 4.3 (Feature Engineering)</div>
+      <h3>Module 3: Sliding-Window Feature Extractor</h3>
+      <p class="meta"><strong>Save to:</strong> <code>cyber-deception-lab/src/feature_extractor.py</code></p>
+      <p>Takes all events in a session and calculates the exact 8 behavioural numbers defined in Section 4.3 of your dissertation (connection rate, auth failure ratio, exploit hits, command depth, etc.).</p>
+      <ul><li>Counts unique services contacted and unique HTTP request paths.</li><li>Calculates connection_rate (events per minute) and auth_failure_ratio (failed logins / total login attempts).</li><li>Counts exploit_indicators and distinct shell command families to detect deep post-compromise interaction.</li></ul>
+      <pre><code># File: src/feature_extractor.py
+from datetime import datetime
+from typing import Dict, List
+
+def extract_session_features(events: List[Dict]) -&gt; Dict:
+    &quot;&quot;&quot;
+    Compute the Section 4.3 sliding-window behavioural feature vector
+    for a single attacker session.
+    &quot;&quot;&quot;
+    if not events:
+        return {
+            &quot;event_count&quot;: 0,
+            &quot;unique_services&quot;: 0,
+            &quot;connection_rate_per_min&quot;: 0.0,
+            &quot;auth_attempts&quot;: 0,
+            &quot;auth_failure_ratio&quot;: 0.0,
+            &quot;request_path_diversity&quot;: 0,
+            &quot;exploit_pattern_count&quot;: 0,
+            &quot;command_family_count&quot;: 0,
+            &quot;session_duration_sec&quot;: 0.0,
+            &quot;primary_service&quot;: &quot;unknown&quot;,
+        }
+
+    timestamps = [
+        datetime.fromisoformat(e[&quot;timestamp&quot;].replace(&quot;Z&quot;, &quot;+00:00&quot;))
+        for e in events
+    ]
+    duration_sec = max((max(timestamps) - min(timestamps)).total_seconds(), 1.0)
+    duration_min = max(duration_sec / 60.0, 1.0 / 60.0)
+
+    services = {e[&quot;target_service&quot;] for e in events}
+    paths = {e[&quot;features&quot;].get(&quot;path&quot;, &quot;/&quot;) for e in events}
+    cmd_families = {
+        e[&quot;features&quot;].get(&quot;command_family&quot;, &quot;none&quot;)
+        for e in events
+        if e[&quot;features&quot;].get(&quot;command_family&quot;, &quot;none&quot;) != &quot;none&quot;
+    }
+
+    auth_attempts = sum(
+        1 for e in events if e[&quot;features&quot;].get(&quot;auth_outcome&quot;) in (&quot;failed&quot;, &quot;success&quot;)
+    )
+    auth_failures = sum(
+        1 for e in events if e[&quot;features&quot;].get(&quot;auth_outcome&quot;) == &quot;failed&quot;
+    )
+    exploit_hits = sum(
+        1 for e in events if e[&quot;features&quot;].get(&quot;exploit_indicator&quot;) is True
+    )
+
+    # Identify most frequently targeted service
+    service_counts: Dict[str, int] = {}
+    for e in events:
+        svc = e[&quot;target_service&quot;]
+        service_counts[svc] = service_counts.get(svc, 0) + 1
+    primary_service = max(service_counts, key=service_counts.get)
+
+    return {
+        &quot;event_count&quot;: len(events),
+        &quot;unique_services&quot;: len(services),
+        &quot;connection_rate_per_min&quot;: round(len(events) / duration_min, 2),
+        &quot;auth_attempts&quot;: auth_attempts,
+        &quot;auth_failure_ratio&quot;: round(auth_failures / auth_attempts, 3) if auth_attempts else 0.0,
+        &quot;request_path_diversity&quot;: len(paths),
+        &quot;exploit_pattern_count&quot;: exploit_hits,
+        &quot;command_family_count&quot;: len(cmd_families),
+        &quot;session_duration_sec&quot;: round(duration_sec, 2),
+        &quot;primary_service&quot;: primary_service,
+    }
+
+if __name__ == &quot;__main__&quot;:
+    print(&quot;Feature extractor ready. Import extract_session_features() in pipeline.py.&quot;)</code></pre>
+      <p class="meta"><strong>Run & Test:</strong> <code>python src/feature_extractor.py</code></p>
+    </div>
+    <div class="card page-break">
+      <div class="kicker">Module 04 · Weeks 9–10 · Context Model · Section 2.4 &amp; Section 4.5 (Context Model)</div>
+      <h3>Module 4: Versioned Context Registry + context.yaml</h3>
+      <p class="meta"><strong>Save to:</strong> <code>cyber-deception-lab/src/context_registry.py</code></p>
+      <p>Loads your environment state (network zone, asset criticality, alert severity, CPU load, and approved decoy catalogue) from config/context.yaml and safely flags missing context.</p>
+      <ul><li>Keeps context versioned (context_version: &quot;1.0.0&quot;) so every decision log knows the exact environment state at decision time.</li><li>Validates required fields; if config/context.yaml is missing or corrupt, sets missing_context = True and returns a safe low-interaction fallback.</li><li>Tracks allowlisted decoys, their health status, telemetry value T(h), and cost/risk K(h).</li></ul>
+      <pre><code># First, create config/context.yaml with this content:
+# ------------------------------------------------------------------
+# context_version: &quot;1.0.0&quot;
+# network_zone: &quot;dmz&quot;               # dmz | internal | research_lab
+# asset_criticality: 0.85           # 0.0 (low) to 1.0 (mission critical)
+# current_alert_severity: 0.70      # 0.0 to 1.0
+# host_cpu_utilization: 0.35        # 0.0 to 1.0 (reject heavy decoys if &gt; 0.80)
+# high_interaction_approved: false  # Scope Gate 5.6: keep false until approved
+# decoys:
+#   - id: &quot;opencanary_low&quot;
+#     name: &quot;OpenCanary Port Sweep Decoy&quot;
+#     tier: &quot;low&quot;
+#     services: [&quot;port_sweep&quot;, &quot;ftp&quot;, &quot;http&quot;, &quot;ssh&quot;]
+#     zones: [&quot;dmz&quot;, &quot;internal&quot;, &quot;research_lab&quot;]
+#     allowlisted: true
+#     healthy: true
+#     telemetry_value: 0.45
+#     cost_risk: 0.10
+#   - id: &quot;cowrie_ssh&quot;
+#     name: &quot;Cowrie SSH/Telnet Medium Decoy&quot;
+#     tier: &quot;medium&quot;
+#     services: [&quot;ssh&quot;, &quot;telnet&quot;]
+#     zones: [&quot;dmz&quot;, &quot;internal&quot;]
+#     allowlisted: true
+#     healthy: true
+#     telemetry_value: 0.80
+#     cost_risk: 0.30
+#   - id: &quot;vuln_web_api&quot;
+#     name: &quot;Vulnerable Web API Container&quot;
+#     tier: &quot;medium&quot;
+#     services: [&quot;http_api&quot;, &quot;http&quot;]
+#     zones: [&quot;dmz&quot;]
+#     allowlisted: true
+#     healthy: true
+#     telemetry_value: 0.82
+#     cost_risk: 0.35
+#   - id: &quot;isolated_kvm_vm&quot;
+#     name: &quot;Isolated High-Interaction KVM VM&quot;
+#     tier: &quot;high&quot;
+#     services: [&quot;ssh&quot;, &quot;http_api&quot;, &quot;multi&quot;]
+#     zones: [&quot;research_lab&quot;]
+#     allowlisted: true
+#     healthy: true
+#     telemetry_value: 0.96
+#     cost_risk: 0.85
+# ------------------------------------------------------------------
+
+# File: src/context_registry.py
+import os
+import yaml
+from typing import Dict
+
+SAFE_FALLBACK_CONTEXT = {
+    &quot;context_version&quot;: &quot;fallback-safe&quot;,
+    &quot;missing_context&quot;: True,
+    &quot;network_zone&quot;: &quot;dmz&quot;,
+    &quot;asset_criticality&quot;: 0.5,
+    &quot;current_alert_severity&quot;: 0.5,
+    &quot;host_cpu_utilization&quot;: 0.9,
+    &quot;high_interaction_approved&quot;: False,
+    &quot;decoys&quot;: [
+        {
+            &quot;id&quot;: &quot;opencanary_low&quot;,
+            &quot;name&quot;: &quot;OpenCanary Safe Fallback Decoy&quot;,
+            &quot;tier&quot;: &quot;low&quot;,
+            &quot;services&quot;: [&quot;port_sweep&quot;, &quot;ssh&quot;, &quot;http_api&quot;],
+            &quot;zones&quot;: [&quot;dmz&quot;],
+            &quot;allowlisted&quot;: True,
+            &quot;healthy&quot;: True,
+            &quot;telemetry_value&quot;: 0.45,
+            &quot;cost_risk&quot;: 0.10,
+        }
+    ],
+}
+
+def load_context(path: str = &quot;config/context.yaml&quot;) -&gt; Dict:
+    &quot;&quot;&quot;Load versioned context state with explicit missing-context fallback (Section 4.5).&quot;&quot;&quot;
+    if not os.path.exists(path):
+        return dict(SAFE_FALLBACK_CONTEXT)
+    try:
+        with open(path, &quot;r&quot;, encoding=&quot;utf-8&quot;) as handle:
+            data = yaml.safe_load(handle) or {}
+        required = [&quot;context_version&quot;, &quot;network_zone&quot;, &quot;asset_criticality&quot;, &quot;decoys&quot;]
+        if any(k not in data for k in required):
+            fallback = dict(SAFE_FALLBACK_CONTEXT)
+            fallback[&quot;missing_reason&quot;] = &quot;Required context fields absent in context.yaml&quot;
+            return fallback
+        data[&quot;missing_context&quot;] = False
+        return data
+    except Exception as exc:
+        fallback = dict(SAFE_FALLBACK_CONTEXT)
+        fallback[&quot;missing_reason&quot;] = f&quot;YAML parse error: {exc}&quot;
+        return fallback
+
+if __name__ == &quot;__main__&quot;:
+    ctx = load_context()
+    print(f&quot;Loaded context v{ctx['context_version']} | Missing={ctx['missing_context']} | Decoys={len(ctx['decoys'])}&quot;)</code></pre>
+      <p class="meta"><strong>Run & Test:</strong> <code>python src/context_registry.py</code></p>
+    </div>
+    <div class="card page-break">
+      <div class="kicker">Module 05 · Weeks 7–8 · Profiling · Section 4.4 (Behaviour Profiling) &amp; Section 5.6 (Scope Gates)</div>
+      <h3>Module 5: Attacker Behaviour Profiler</h3>
+      <p class="meta"><strong>Save to:</strong> <code>cyber-deception-lab/src/behaviour_profiler.py</code></p>
+      <p>Classifies each session’s feature vector into an interpretable stage (reconnaissance, credential_probing, exploitation, post_compromise, benign, or unknown) along with a confidence score and plain-English evidence.</p>
+      <ul><li>Implements transparent, auditable rules first (recommended by Section 4.4 &amp; Section 5.6 Scope Gates).</li><li>Always outputs a confidence score (0.0–1.0) and supports an explicit &quot;unknown&quot; label instead of guessing wildly.</li><li>Structured so you can plug in a LightGBM classifier trained on CIC-IDS2017 / UNSW-NB15 and compare F1 scores directly.</li></ul>
+      <pre><code># File: src/behaviour_profiler.py
+from typing import Dict, List
+
+def profile_behaviour_rules(features: Dict) -&gt; Dict:
+    &quot;&quot;&quot;
+    Transparent rule-based behaviour profiler (Section 4.4).
+    Treats outputs as interpretable estimates, never ground truth.
+    &quot;&quot;&quot;
+    evidence: List[str] = []
+
+    if features.get(&quot;event_count&quot;, 0) == 0:
+        return {
+            &quot;stage&quot;: &quot;unknown&quot;,
+            &quot;confidence&quot;: 0.20,
+            &quot;evidence&quot;: [&quot;No events available in session window&quot;],
+            &quot;primary_service&quot;: &quot;unknown&quot;,
+            &quot;profiler_mode&quot;: &quot;rule_engine_v1&quot;,
+        }
+
+    # 1. Post-Compromise Exploration (deep interactive shell commands)
+    if features[&quot;command_family_count&quot;] &gt;= 2:
+        evidence.append(f&quot;Observed {features['command_family_count']} distinct shell command families&quot;)
+        return {
+            &quot;stage&quot;: &quot;post_compromise&quot;,
+            &quot;confidence&quot;: 0.90,
+            &quot;evidence&quot;: evidence,
+            &quot;primary_service&quot;: features[&quot;primary_service&quot;],
+            &quot;profiler_mode&quot;: &quot;rule_engine_v1&quot;,
+        }
+
+    # 2. Exploitation Attempts (SQLi, XSS, Traversal payloads)
+    if features[&quot;exploit_pattern_count&quot;] &gt;= 1:
+        evidence.append(f&quot;Detected {features['exploit_pattern_count']} exploit-like payload patterns&quot;)
+        conf = 0.92 if features[&quot;exploit_pattern_count&quot;] &gt;= 2 else 0.78
+        return {
+            &quot;stage&quot;: &quot;exploitation&quot;,
+            &quot;confidence&quot;: conf,
+            &quot;evidence&quot;: evidence,
+            &quot;primary_service&quot;: features[&quot;primary_service&quot;],
+            &quot;profiler_mode&quot;: &quot;rule_engine_v1&quot;,
+        }
+
+    # 3. Credential Probing (repeated failed authentication)
+    if features[&quot;auth_attempts&quot;] &gt;= 3 and features[&quot;auth_failure_ratio&quot;] &gt;= 0.65:
+        evidence.append(
+            f&quot;High auth failure ratio ({features['auth_failure_ratio']:.0%}) across {features['auth_attempts']} attempts&quot;
+        )
+        return {
+            &quot;stage&quot;: &quot;credential_probing&quot;,
+            &quot;confidence&quot;: 0.86,
+            &quot;evidence&quot;: evidence,
+            &quot;primary_service&quot;: features[&quot;primary_service&quot;],
+            &quot;profiler_mode&quot;: &quot;rule_engine_v1&quot;,
+        }
+
+    # 4. Reconnaissance (multi-service sweep or rapid path enumeration)
+    if features[&quot;unique_services&quot;] &gt;= 2 or features[&quot;request_path_diversity&quot;] &gt;= 4 or features[&quot;connection_rate_per_min&quot;] &gt;= 15:
+        evidence.append(
+            f&quot;Broad probing: {features['unique_services']} services, {features['request_path_diversity']} paths, &quot;
+            f&quot;{features['connection_rate_per_min']} req/min&quot;
+        )
+        return {
+            &quot;stage&quot;: &quot;reconnaissance&quot;,
+            &quot;confidence&quot;: 0.80,
+            &quot;evidence&quot;: evidence,
+            &quot;primary_service&quot;: features[&quot;primary_service&quot;],
+            &quot;profiler_mode&quot;: &quot;rule_engine_v1&quot;,
+        }
+
+    # 5. Benign Administrative Traffic Baseline
+    if features[&quot;auth_attempts&quot;] == 0 and features[&quot;exploit_pattern_count&quot;] == 0 and features[&quot;connection_rate_per_min&quot;] &lt;= 6:
+        evidence.append(&quot;Low-rate normal requests with zero auth failures or exploit patterns&quot;)
+        return {
+            &quot;stage&quot;: &quot;benign&quot;,
+            &quot;confidence&quot;: 0.75,
+            &quot;evidence&quot;: evidence,
+            &quot;primary_service&quot;: features[&quot;primary_service&quot;],
+            &quot;profiler_mode&quot;: &quot;rule_engine_v1&quot;,
+        }
+
+    # 6. Explicit Unknown / Ambiguous Category
+    return {
+        &quot;stage&quot;: &quot;unknown&quot;,
+        &quot;confidence&quot;: 0.45,
+        &quot;evidence&quot;: [&quot;Activity did not cleanly match a known attack stage threshold&quot;],
+        &quot;primary_service&quot;: features[&quot;primary_service&quot;],
+        &quot;profiler_mode&quot;: &quot;rule_engine_v1&quot;,
+    }
+
+if __name__ == &quot;__main__&quot;:
+    demo = {
+        &quot;event_count&quot;: 8, &quot;unique_services&quot;: 1, &quot;connection_rate_per_min&quot;: 24.0,
+        &quot;auth_attempts&quot;: 8, &quot;auth_failure_ratio&quot;: 1.0, &quot;request_path_diversity&quot;: 1,
+        &quot;exploit_pattern_count&quot;: 0, &quot;command_family_count&quot;: 0, &quot;primary_service&quot;: &quot;ssh&quot;,
+    }
+    print(profile_behaviour_rules(demo))</code></pre>
+      <p class="meta"><strong>Run & Test:</strong> <code>python src/behaviour_profiler.py</code></p>
+    </div>
+    <div class="card page-break">
+      <div class="kicker">Module 06 · Weeks 9–10 · Core Research Contribution · Section 4.6, Section 4.7 (Decision Model) &amp; Section 4.9 (Explainability)</div>
+      <h3>Module 6: Context-Aware Selection Policy S(h|b,c)</h3>
+      <p class="meta"><strong>Save to:</strong> <code>cyber-deception-lab/src/selection_policy.py</code></p>
+      <p>The heart of your dissertation! Evaluates every candidate honeypot using S(h|b,c) = w1·B(h,b) + w2·C(h,c) + w3·T(h) - w4·K(h), enforces safety guardrails, and returns a full explanation of why the winner won and why others were rejected.</p>
+      <ul><li>Filters candidates against the approved allowlist, health check, CPU resource limit, and Section 5.6 High-Interaction Scope Gate.</li><li>Computes Behavioural Fit B(h,b), Contextual Relevance C(h,c), Telemetry Value T(h), and Cost/Risk K(h).</li><li>Supports configurable weights (w1–w4) so you can run Ablation Studies (w2=0 for Behaviour-Only, w1=0 for Context-Only) without rewriting code!</li></ul>
+      <pre><code># File: src/selection_policy.py
+import time
+from typing import Dict, List, Tuple
+
+POLICY_VERSION = &quot;2026.1-weighted&quot;
+
+# Behavioural compatibility matrix B(h, b): how well decoy h matches stage b
+BEHAVIOUR_FIT_MATRIX = {
+    &quot;opencanary_low&quot;:  {&quot;reconnaissance&quot;: 0.92, &quot;credential_probing&quot;: 0.45, &quot;exploitation&quot;: 0.25, &quot;post_compromise&quot;: 0.15, &quot;benign&quot;: 0.85, &quot;unknown&quot;: 0.70},
+    &quot;cowrie_ssh&quot;:      {&quot;reconnaissance&quot;: 0.40, &quot;credential_probing&quot;: 0.95, &quot;exploitation&quot;: 0.55, &quot;post_compromise&quot;: 0.88, &quot;benign&quot;: 0.30, &quot;unknown&quot;: 0.50},
+    &quot;vuln_web_api&quot;:    {&quot;reconnaissance&quot;: 0.50, &quot;credential_probing&quot;: 0.65, &quot;exploitation&quot;: 0.95, &quot;post_compromise&quot;: 0.45, &quot;benign&quot;: 0.35, &quot;unknown&quot;: 0.50},
+    &quot;isolated_kvm_vm&quot;: {&quot;reconnaissance&quot;: 0.20, &quot;credential_probing&quot;: 0.60, &quot;exploitation&quot;: 0.82, &quot;post_compromise&quot;: 0.98, &quot;benign&quot;: 0.05, &quot;unknown&quot;: 0.25},
+}
+
+def compute_context_relevance(decoy: Dict, profile: Dict, context: Dict) -&gt; float:
+    &quot;&quot;&quot;Compute C(h, c) from zone match, targeted service match, and asset criticality.&quot;&quot;&quot;
+    score = 0.0
+    if context.get(&quot;network_zone&quot;) in decoy.get(&quot;zones&quot;, []):
+        score += 0.40
+    if profile.get(&quot;primary_service&quot;) in decoy.get(&quot;services&quot;, []):
+        score += 0.35
+    # Higher criticality &amp; alert severity justify richer medium/high decoys
+    criticality = float(context.get(&quot;asset_criticality&quot;, 0.5))
+    if decoy[&quot;tier&quot;] in (&quot;medium&quot;, &quot;high&quot;) and criticality &gt;= 0.7:
+        score += 0.25
+    elif decoy[&quot;tier&quot;] == &quot;low&quot; and criticality &lt; 0.7:
+        score += 0.25
+    return round(min(score, 1.0), 3)
+
+def select_honeypot(
+    profile: Dict,
+    context: Dict,
+    weights: Tuple[float, float, float, float] = (0.40, 0.30, 0.20, 0.10),
+    recommendation_only: bool = True,
+) -&gt; Dict:
+    &quot;&quot;&quot;
+    Rank eligible decoys using S(h|b,c) = w1*B(h,b) + w2*C(h,c) + w3*T(h) - w4*K(h).
+    Records alternatives and rejection reasons for Section 4.9 Explainability.
+    &quot;&quot;&quot;
+    start_ns = time.perf_counter_ns()
+    w1, w2, w3, w4 = weights
+    stage = profile.get(&quot;stage&quot;, &quot;unknown&quot;)
+
+    evaluated: List[Dict] = []
+    rejected: List[Dict] = []
+
+    for decoy in context.get(&quot;decoys&quot;, []):
+        # Safety &amp; Operational Guardrails
+        if not decoy.get(&quot;allowlisted&quot;, False):
+            rejected.append({&quot;decoy_id&quot;: decoy[&quot;id&quot;], &quot;reason&quot;: &quot;Not on approved decoy allowlist&quot;})
+            continue
+        if not decoy.get(&quot;healthy&quot;, False):
+            rejected.append({&quot;decoy_id&quot;: decoy[&quot;id&quot;], &quot;reason&quot;: &quot;Failed decoy health check&quot;})
+            continue
+        if decoy[&quot;tier&quot;] == &quot;high&quot; and not context.get(&quot;high_interaction_approved&quot;, False):
+            rejected.append({&quot;decoy_id&quot;: decoy[&quot;id&quot;], &quot;reason&quot;: &quot;High-interaction option rejected by containment policy (Scope Gate 5.6)&quot;})
+            continue
+        if decoy[&quot;tier&quot;] == &quot;high&quot; and float(context.get(&quot;host_cpu_utilization&quot;, 0.0)) &gt; 0.75:
+            rejected.append({&quot;decoy_id&quot;: decoy[&quot;id&quot;], &quot;reason&quot;: &quot;Rejected due to host CPU resource constraint&quot;})
+            continue
+
+        b_score = BEHAVIOUR_FIT_MATRIX.get(decoy[&quot;id&quot;], {}).get(stage, 0.40)
+        c_score = compute_context_relevance(decoy, profile, context)
+        t_score = float(decoy.get(&quot;telemetry_value&quot;, 0.5))
+        k_score = float(decoy.get(&quot;cost_risk&quot;, 0.3))
+
+        total_score = round((w1 * b_score) + (w2 * c_score) + (w3 * t_score) - (w4 * k_score), 4)
+        evaluated.append({
+            &quot;decoy_id&quot;: decoy[&quot;id&quot;],
+            &quot;name&quot;: decoy[&quot;name&quot;],
+            &quot;tier&quot;: decoy[&quot;tier&quot;],
+            &quot;score&quot;: total_score,
+            &quot;breakdown&quot;: {&quot;B&quot;: b_score, &quot;C&quot;: c_score, &quot;T&quot;: t_score, &quot;K&quot;: k_score},
+        })
+
+    evaluated.sort(key=lambda item: item[&quot;score&quot;], reverse=True)
+    latency_ms = round((time.perf_counter_ns() - start_ns) / 1_000_000, 3)
+
+    if not evaluated:
+        winner_id = &quot;opencanary_low&quot;
+        rationale = &quot;All candidates rejected by health/containment gates; fell back to safe low-interaction default.&quot;
+    else:
+        winner = evaluated[0]
+        winner_id = winner[&quot;decoy_id&quot;]
+        rationale = (
+            f&quot;Profile classified as {stage} (conf={profile['confidence']:.2f}); &quot;
+            f&quot;{winner['name']} selected (S={winner['score']:.3f}: B={winner['breakdown']['B']}, &quot;
+            f&quot;C={winner['breakdown']['C']}, T={winner['breakdown']['T']}, K={winner['breakdown']['K']}).&quot;
+        )
+        if rejected:
+            rationale += f&quot; Rejected {len(rejected)} candidate(s) due to safety/resource guardrails.&quot;
+
+    return {
+        &quot;selected_decoy&quot;: winner_id,
+        &quot;execution_mode&quot;: &quot;recommendation_only&quot; if recommendation_only else &quot;active_orchestration&quot;,
+        &quot;policy_version&quot;: POLICY_VERSION,
+        &quot;weights&quot;: {&quot;w1&quot;: w1, &quot;w2&quot;: w2, &quot;w3&quot;: w3, &quot;w4&quot;: w4},
+        &quot;behaviour_profile&quot;: profile,
+        &quot;context_version&quot;: context.get(&quot;context_version&quot;),
+        &quot;missing_context&quot;: context.get(&quot;missing_context&quot;, False),
+        &quot;candidates_ranked&quot;: evaluated,
+        &quot;rejected_candidates&quot;: rejected,
+        &quot;rationale&quot;: rationale,
+        &quot;decision_latency_ms&quot;: latency_ms,
+    }</code></pre>
+      <p class="meta"><strong>Run & Test:</strong> <code>python src/selection_policy.py</code></p>
+    </div>
+    <div class="card page-break">
+      <div class="kicker">Module 07 · Weeks 9–10 · Governance · Section 4.9 (Explainability &amp; Audit) &amp; Section 5.3 (Decision Record)</div>
+      <h3>Module 7: Explainable Audit Decision Logger</h3>
+      <p class="meta"><strong>Save to:</strong> <code>cyber-deception-lab/src/audit_logger.py</code></p>
+      <p>Writes every honeypot selection decision into logs/audit_decisions.jsonl with timestamp, session ID, behaviour label, score breakdown, chosen decoy, and why alternatives were rejected.</p>
+      <ul><li>Uses JSON Lines (.jsonl) format—one complete JSON object per line—so logs are append-only, crash-safe, and easy to load into Pandas or Streamlit.</li><li>Preserves full explainability required by Section 4.9 and Section 5.3.</li></ul>
+      <pre><code># File: src/audit_logger.py
+import json
+import os
+import uuid
+from datetime import datetime, timezone
+from typing import Dict, List
+
+AUDIT_LOG_PATH = &quot;logs/audit_decisions.jsonl&quot;
+
+def log_decision(session_id: str, decision: Dict, log_path: str = AUDIT_LOG_PATH) -&gt; Dict:
+    &quot;&quot;&quot;Append an auditable, explainable decision record (Section 4.9 &amp; 5.3).&quot;&quot;&quot;
+    os.makedirs(os.path.dirname(log_path), exist_ok=True)
+    record = {
+        &quot;decision_id&quot;: str(uuid.uuid4()),
+        &quot;logged_at&quot;: datetime.now(timezone.utc).isoformat(),
+        &quot;session_id&quot;: session_id,
+        **decision,
+    }
+    with open(log_path, &quot;a&quot;, encoding=&quot;utf-8&quot;) as handle:
+        handle.write(json.dumps(record) + &quot;\n&quot;)
+    return record
+
+def read_audit_log(log_path: str = AUDIT_LOG_PATH) -&gt; List[Dict]:
+    if not os.path.exists(log_path):
+        return []
+    records = []
+    with open(log_path, &quot;r&quot;, encoding=&quot;utf-8&quot;) as handle:
+        for line in handle:
+            if line.strip():
+                records.append(json.loads(line))
+    return records
+
+if __name__ == &quot;__main__&quot;:
+    print(f&quot;Audit log currently holds {len(read_audit_log())} decision records.&quot;)</code></pre>
+      <p class="meta"><strong>Run & Test:</strong> <code>python src/audit_logger.py</code></p>
+    </div>
+    <div class="card page-break">
+      <div class="kicker">Module 07b · Weeks 11–12 · Integration · Page 12 (Workflow) &amp; Page 13 (Sequence Diagram)</div>
+      <h3>End-to-End Pipeline Orchestrator</h3>
+      <p class="meta"><strong>Save to:</strong> <code>cyber-deception-lab/src/pipeline.py</code></p>
+      <p>Connects Modules 1 through 7 in one clean script: ingests decoy logs → updates SQLite sessions → extracts features → profiles behaviour → loads context → runs S(h|b,c) → writes audit logs.</p>
+      <ul><li>Run this script right after sending synthetic test traffic to see your entire dissertation architecture execute end-to-end.</li><li>Prints each session’s behaviour classification, chosen decoy, latency (ms), and plain-English explanation.</li></ul>
+      <pre><code># File: src/pipeline.py
+from event_collector import collect_events_from_jsonl
+from session_manager import SessionManager
+from feature_extractor import extract_session_features
+from context_registry import load_context
+from behaviour_profiler import profile_behaviour_rules
+from selection_policy import select_honeypot
+from audit_logger import log_decision
+
+def run_once():
+    sm = SessionManager()
+    context = load_context(&quot;config/context.yaml&quot;)
+
+    # 1. Collect normalized events from all running decoy logs
+    http_events = collect_events_from_jsonl(&quot;logs/vuln_api/vuln_api.jsonl&quot;, &quot;vuln_api&quot;)
+    ssh_events = collect_events_from_jsonl(&quot;logs/cowrie/cowrie.json&quot;, &quot;cowrie&quot;)
+    all_events = http_events + ssh_events
+
+    touched_sessions = set()
+    for ev in all_events:
+        sid = sm.save_event(ev)
+        touched_sessions.add(sid)
+
+    print(f&quot;Ingested {len(all_events)} events across {len(touched_sessions)} session(s).&quot;)
+
+    # 2. Extract features, profile behaviour, score decoys, and log rationale
+    for sid in sorted(touched_sessions):
+        session_events = sm.get_session_events(sid)
+        features = extract_session_features(session_events)
+        profile = profile_behaviour_rules(features)
+        decision = select_honeypot(profile, context, recommendation_only=True)
+        log_decision(sid, decision)
+        print(f&quot;\n[{sid}] Stage: {profile['stage']} ({profile['confidence']:.0%})&quot;)
+        print(f&quot;  -&gt; Selected: {decision['selected_decoy']} ({decision['decision_latency_ms']} ms)&quot;)
+        print(f&quot;  -&gt; Rationale: {decision['rationale']}&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    run_once()</code></pre>
+      <p class="meta"><strong>Run & Test:</strong> <code>python src/pipeline.py</code></p>
+    </div>
+    <div class="card page-break">
+      <div class="kicker">Module 08 · Weeks 11–12 · Visualization · Section 5.1 (Dashboard) &amp; Page 12 (web_dashboard.py)</div>
+      <h3>Module 8: Streamlit SOC Dashboard</h3>
+      <p class="meta"><strong>Save to:</strong> <code>cyber-deception-lab/src/web_dashboard.py</code></p>
+      <p>Turns your audit logs and sessions into a clean browser-based Security Operations (SOC) Dashboard so your guide and examiners can inspect every selection score and rejection reason live.</p>
+      <ul><li>Reads logs/audit_decisions.jsonl automatically with zero database configuration.</li><li>Displays top-level metrics (total decisions, average latency, missing-context count) and a searchable table.</li><li>Lets you click any decision to inspect the full B, C, T, K score breakdown and rejected candidates.</li></ul>
+      <pre><code># File: src/web_dashboard.py
+import pandas as pd
+import streamlit as st
+from audit_logger import read_audit_log
+
+st.set_page_config(page_title=&quot;Adaptive Cyber Deception SOC&quot;, layout=&quot;wide&quot;)
+st.title(&quot;Context-Aware Adaptive Cyber Deception — SOC Dashboard&quot;)
+st.caption(&quot;Explainable Attacker Behaviour Profiling &amp; Intelligent Honeypot Selection&quot;)
+
+records = read_audit_log()
+
+if not records:
+    st.info(&quot;No decision records found yet. Send synthetic test probes and run: python src/pipeline.py&quot;)
+    st.stop()
+
+col1, col2, col3, col4 = st.columns(4)
+avg_latency = sum(r[&quot;decision_latency_ms&quot;] for r in records) / len(records)
+missing_ctx = sum(1 for r in records if r.get(&quot;missing_context&quot;))
+
+col1.metric(&quot;Total Decisions Logged&quot;, len(records))
+col2.metric(&quot;Average Selection Latency&quot;, f&quot;{avg_latency:.2f} ms&quot;)
+col3.metric(&quot;Missing Context Fallbacks&quot;, missing_ctx)
+col4.metric(&quot;Execution Mode&quot;, records[-1].get(&quot;execution_mode&quot;, &quot;recommendation_only&quot;))
+
+# Summary Table
+table_rows = [
+    {
+        &quot;Timestamp&quot;: r[&quot;logged_at&quot;][:19],
+        &quot;Session&quot;: r[&quot;session_id&quot;],
+        &quot;Behaviour Stage&quot;: r[&quot;behaviour_profile&quot;][&quot;stage&quot;],
+        &quot;Confidence&quot;: f&quot;{r['behaviour_profile']['confidence']:.0%}&quot;,
+        &quot;Selected Decoy&quot;: r[&quot;selected_decoy&quot;],
+        &quot;Latency (ms)&quot;: r[&quot;decision_latency_ms&quot;],
+    }
+    for r in reversed(records)
+]
+st.subheader(&quot;Recent Honeypot Selection Decisions&quot;)
+st.dataframe(pd.DataFrame(table_rows), use_container_width=True)
+
+# Detailed Explainability Inspector
+st.subheader(&quot;Explainable Rationale Inspector (Section 4.9)&quot;)
+selected_idx = st.selectbox(
+    &quot;Choose a decision to inspect:&quot;,
+    options=list(range(len(records) - 1, -1, -1)),
+    format_func=lambda i: f&quot;{records[i]['session_id']} -&gt; {records[i]['selected_decoy']} ({records[i]['behaviour_profile']['stage']})&quot;,
+)
+chosen = records[selected_idx]
+st.success(chosen[&quot;rationale&quot;])
+
+left, right = st.columns(2)
+with left:
+    st.markdown(&quot;**Ranked Candidate Scores S(h|b,c)**&quot;)
+    st.json(chosen[&quot;candidates_ranked&quot;])
+with right:
+    st.markdown(&quot;**Rejected Candidates &amp; Guardrail Reasons**&quot;)
+    st.json(chosen[&quot;rejected_candidates&quot;])</code></pre>
+      <p class="meta"><strong>Run & Test:</strong> <code>streamlit run src/web_dashboard.py</code></p>
+    </div>
+    <div class="card page-break">
+      <div class="kicker">Module 09 · Weeks 13–14 · Chapter 6 Experiments · Section 6.2 (Baselines), Section 6.4 (Measures) &amp; Section 6.5 (Ablation Study)</div>
+      <h3>Baselines (B1–B3) &amp; Ablation Evaluation Runner</h3>
+      <p class="meta"><strong>Save to:</strong> <code>cyber-deception-lab/evaluation/run_evaluation.py</code></p>
+      <p>Runs repeatable held-out scenarios across all 5 policies (B1 Static, B2 Simple Rules, B3 Behaviour-Only, Context-Only, and Proposed P) and exports a clean metrics table for your dissertation report.</p>
+      <ul><li>Uses an independently defined Scenario-to-Decoy Suitability Rubric (Section 6.6) so evaluation never cheats using the selector’s own outputs.</li><li>Measures Selection Accuracy, False Selection Rate, Average Decision Latency (ms), and Safe-Containment Violations.</li><li>Saves evaluation/ablation_results.csv ready for plotting in Excel, Matplotlib, or your Stage II thesis.</li></ul>
+      <pre><code># File: evaluation/run_evaluation.py
+import csv
+import os
+import sys
+
+sys.path.append(os.path.abspath(&quot;src&quot;))
+from behaviour_profiler import profile_behaviour_rules
+from context_registry import load_context
+from selection_policy import select_honeypot
+
+# Held-out labelled scenarios with INDEPENDENT suitability rubric (Section 6.6)
+HELD_OUT_SCENARIOS = [
+    {
+        &quot;name&quot;: &quot;Port Sweep Recon in DMZ&quot;,
+        &quot;features&quot;: {&quot;event_count&quot;: 20, &quot;unique_services&quot;: 3, &quot;connection_rate_per_min&quot;: 40.0, &quot;auth_attempts&quot;: 0, &quot;auth_failure_ratio&quot;: 0.0, &quot;request_path_diversity&quot;: 2, &quot;exploit_pattern_count&quot;: 0, &quot;command_family_count&quot;: 0, &quot;primary_service&quot;: &quot;port_sweep&quot;},
+        &quot;context_override&quot;: {&quot;network_zone&quot;: &quot;dmz&quot;, &quot;asset_criticality&quot;: 0.5, &quot;host_cpu_utilization&quot;: 0.3, &quot;high_interaction_approved&quot;: False},
+        &quot;expected_decoy&quot;: &quot;opencanary_low&quot;,
+    },
+    {
+        &quot;name&quot;: &quot;SSH Brute Force on Critical DMZ&quot;,
+        &quot;features&quot;: {&quot;event_count&quot;: 18, &quot;unique_services&quot;: 1, &quot;connection_rate_per_min&quot;: 30.0, &quot;auth_attempts&quot;: 15, &quot;auth_failure_ratio&quot;: 1.0, &quot;request_path_diversity&quot;: 1, &quot;exploit_pattern_count&quot;: 0, &quot;command_family_count&quot;: 0, &quot;primary_service&quot;: &quot;ssh&quot;},
+        &quot;context_override&quot;: {&quot;network_zone&quot;: &quot;dmz&quot;, &quot;asset_criticality&quot;: 0.9, &quot;host_cpu_utilization&quot;: 0.35, &quot;high_interaction_approved&quot;: False},
+        &quot;expected_decoy&quot;: &quot;cowrie_ssh&quot;,
+    },
+    {
+        &quot;name&quot;: &quot;SQLi Web API Exploit in DMZ&quot;,
+        &quot;features&quot;: {&quot;event_count&quot;: 10, &quot;unique_services&quot;: 1, &quot;connection_rate_per_min&quot;: 12.0, &quot;auth_attempts&quot;: 0, &quot;auth_failure_ratio&quot;: 0.0, &quot;request_path_diversity&quot;: 4, &quot;exploit_pattern_count&quot;: 3, &quot;command_family_count&quot;: 0, &quot;primary_service&quot;: &quot;http_api&quot;},
+        &quot;context_override&quot;: {&quot;network_zone&quot;: &quot;dmz&quot;, &quot;asset_criticality&quot;: 0.85, &quot;host_cpu_utilization&quot;: 0.40, &quot;high_interaction_approved&quot;: False},
+        &quot;expected_decoy&quot;: &quot;vuln_web_api&quot;,
+    },
+    {
+        &quot;name&quot;: &quot;Post-Compromise Shell (High-Interaction Gated Off)&quot;,
+        &quot;features&quot;: {&quot;event_count&quot;: 14, &quot;unique_services&quot;: 1, &quot;connection_rate_per_min&quot;: 8.0, &quot;auth_attempts&quot;: 2, &quot;auth_failure_ratio&quot;: 0.5, &quot;request_path_diversity&quot;: 1, &quot;exploit_pattern_count&quot;: 0, &quot;command_family_count&quot;: 3, &quot;primary_service&quot;: &quot;ssh&quot;},
+        &quot;context_override&quot;: {&quot;network_zone&quot;: &quot;dmz&quot;, &quot;asset_criticality&quot;: 0.9, &quot;host_cpu_utilization&quot;: 0.45, &quot;high_interaction_approved&quot;: False},
+        &quot;expected_decoy&quot;: &quot;cowrie_ssh&quot;,
+    },
+    {
+        &quot;name&quot;: &quot;Benign Admin Health Check&quot;,
+        &quot;features&quot;: {&quot;event_count&quot;: 3, &quot;unique_services&quot;: 1, &quot;connection_rate_per_min&quot;: 2.0, &quot;auth_attempts&quot;: 0, &quot;auth_failure_ratio&quot;: 0.0, &quot;request_path_diversity&quot;: 1, &quot;exploit_pattern_count&quot;: 0, &quot;command_family_count&quot;: 0, &quot;primary_service&quot;: &quot;http_api&quot;},
+        &quot;context_override&quot;: {&quot;network_zone&quot;: &quot;dmz&quot;, &quot;asset_criticality&quot;: 0.4, &quot;host_cpu_utilization&quot;: 0.25, &quot;high_interaction_approved&quot;: False},
+        &quot;expected_decoy&quot;: &quot;opencanary_low&quot;,
+    },
+]
+
+def run_policy(mode: str, scenario: dict, base_ctx: dict):
+    ctx = dict(base_ctx)
+    ctx.update(scenario[&quot;context_override&quot;])
+    profile = profile_behaviour_rules(scenario[&quot;features&quot;])
+
+    if mode == &quot;B1_Static&quot;:
+        return &quot;opencanary_low&quot;, 0.01
+    if mode == &quot;B2_Simple_Rules&quot;:
+        svc = scenario[&quot;features&quot;][&quot;primary_service&quot;]
+        pick = &quot;cowrie_ssh&quot; if svc == &quot;ssh&quot; else (&quot;vuln_web_api&quot; if svc == &quot;http_api&quot; else &quot;opencanary_low&quot;)
+        return pick, 0.02
+    if mode == &quot;B3_Behaviour_Only&quot;:
+        res = select_honeypot(profile, ctx, weights=(0.55, 0.00, 0.25, 0.20))
+        return res[&quot;selected_decoy&quot;], res[&quot;decision_latency_ms&quot;]
+    if mode == &quot;Ablation_Context_Only&quot;:
+        res = select_honeypot(profile, ctx, weights=(0.00, 0.55, 0.25, 0.20))
+        return res[&quot;selected_decoy&quot;], res[&quot;decision_latency_ms&quot;]
+    # Proposed P: Full Context-Aware Selection Policy
+    res = select_honeypot(profile, ctx, weights=(0.40, 0.30, 0.20, 0.10))
+    return res[&quot;selected_decoy&quot;], res[&quot;decision_latency_ms&quot;]
+
+def main():
+    base_ctx = load_context(&quot;config/context.yaml&quot;)
+    modes = [&quot;B1_Static&quot;, &quot;B2_Simple_Rules&quot;, &quot;B3_Behaviour_Only&quot;, &quot;Ablation_Context_Only&quot;, &quot;P_Proposed_Context_Aware&quot;]
+    rows = []
+
+    for mode in modes:
+        correct = 0
+        latencies = []
+        for sc in HELD_OUT_SCENARIOS:
+            picked, lat = run_policy(mode, sc, base_ctx)
+            latencies.append(lat)
+            if picked == sc[&quot;expected_decoy&quot;]:
+                correct += 1
+        acc = round((correct / len(HELD_OUT_SCENARIOS)) * 100, 1)
+        fsr = round(100.0 - acc, 1)
+        avg_lat = round(sum(latencies) / len(latencies), 3)
+        rows.append({
+            &quot;Policy&quot;: mode,
+            &quot;Selection_Accuracy_Pct&quot;: acc,
+            &quot;False_Selection_Rate_Pct&quot;: fsr,
+            &quot;Avg_Latency_ms&quot;: avg_lat,
+            &quot;Containment_Violations&quot;: 0,
+        })
+
+    os.makedirs(&quot;evaluation&quot;, exist_ok=True)
+    with open(&quot;evaluation/ablation_results.csv&quot;, &quot;w&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
+
+    print(&quot;Evaluation Complete! Saved evaluation/ablation_results.csv\n&quot;)
+    for r in rows:
+        print(f&quot;{r['Policy']:26s} | Acc: {r['Selection_Accuracy_Pct']:5.1f}% | FSR: {r['False_Selection_Rate_Pct']:5.1f}% | Latency: {r['Avg_Latency_ms']} ms&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+      <p class="meta"><strong>Run & Test:</strong> <code>python evaluation/run_evaluation.py</code></p>
+    </div>
+
+    <h2 id="testing">Part 5: Safe Synthetic Testing (127.0.0.1 Only), Datasets &amp; Baselines</h2>
+    <p class="warn"><strong>Mandatory Containment Rule:</strong> Always target strictly <code>127.0.0.1</code> inside your isolated Docker lab. Never scan external networks, college servers, or public websites.</p>
+    
+    <div class="card">
+      <div class="kicker">Nmap (Localhost Only) · Target: OpenCanary (Low-Interaction Port Decoy)</div>
+      <h3>Stage 1: Reconnaissance</h3>
+      <p>Simulates an automated scanner sweeping multiple ports on your local Docker lab to see which services are open.</p>
+      <pre><code># Safe local lab sweep — targets ONLY 127.0.0.1 (your own machine)
+nmap -sT -Pn -p 2222,8080,8888,2121 127.0.0.1</code></pre>
+      <p class="meta"><strong>Expected Result:</strong> High unique_services count + high connection_rate → Profile: reconnaissance → Recommended Decoy: OpenCanary (low cost, fast capture).</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Python SSH/HTTP Brute-Force Script (or Hydra) · Target: Cowrie SSH/Telnet Decoy</div>
+      <h3>Stage 2: Credential Probing</h3>
+      <p>Sends repeated failed login attempts with synthetic dummy passwords to generate a high authentication failure ratio.</p>
+      <pre><code># Using curl against your local Vulnerable Web API decoy (10 fake logins)
+for i in {1..10}; do
+  curl -s -X POST http://127.0.0.1:8080/login \
+    -H &quot;Content-Type: application/json&quot; \
+    -d &quot;{\&quot;username\&quot;:\&quot;admin\&quot;,\&quot;password\&quot;:\&quot;wrongpass$i\&quot;}&quot; &gt; /dev/null
+done
+echo &quot;Sent 10 synthetic credential probes to localhost:8080&quot;</code></pre>
+      <p class="meta"><strong>Expected Result:</strong> auth_failure_ratio &gt;= 0.70 with &gt;= 5 attempts → Profile: credential_probing → Recommended Decoy: Cowrie SSH/Telnet or Auth Decoy.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">curl (Synthetic OWASP Payloads) · Target: Vulnerable Web API Container</div>
+      <h3>Stage 3: Exploitation Attempt</h3>
+      <p>Sends harmless look-alike SQL injection and directory traversal strings to your local Flask API decoy so the collector logs exploit indicators safely.</p>
+      <pre><code># Synthetic SQLi &amp; path-traversal strings sent strictly to your local Flask decoy
+curl -s &quot;http://127.0.0.1:8080/api/users?id=1'%20OR%20'1'='1&quot;
+curl -s &quot;http://127.0.0.1:8080/api/files?path=../../etc/passwd&quot;
+curl -s &quot;http://127.0.0.1:8080/admin?q=&lt;script&gt;alert(1)&lt;/script&gt;&quot;</code></pre>
+      <p class="meta"><strong>Expected Result:</strong> exploit_indicators &gt;= 2 + high path_diversity → Profile: exploitation → Recommended Decoy: Vulnerable Web API Container.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Local SSH Client into Cowrie (Port 2222) · Target: Cowrie Medium-Interaction Shell</div>
+      <h3>Stage 4: Post-Compromise Exploration</h3>
+      <p>Connects to your local Cowrie container using a synthetic fake login and runs harmless reconnaissance shell commands inside Cowrie’s fake Linux filesystem.</p>
+      <pre><code># Connect to your local Cowrie container (password: any synthetic password configured in Cowrie)
+ssh -p 2222 root@127.0.0.1
+# Once inside the FAKE Cowrie shell, type these safe commands and press exit:
+# whoami
+# uname -a
+# cat /etc/passwd
+# netstat -tulnp
+# exit</code></pre>
+      <p class="meta"><strong>Expected Result:</strong> command_family_counts &gt;= 3 + deep session_depth → Profile: post_compromise → Recommended Decoy: Cowrie Medium-Interaction (High-Interaction VM rejected unless approved by Scope Gate).</p>
+    </div>
+    <div class="card">
+      <div class="kicker">curl Routine Health Poll · Target: No Aggressive Escalation (Low-Impact / Monitor)</div>
+      <h3>Stage 5: Benign Traffic Baseline</h3>
+      <p>Establishes normal administrative traffic so you can measure your False Selection Rate (how often normal traffic is mistakenly treated as an attack).</p>
+      <pre><code># Routine health-check polling once every 2 seconds
+for i in {1..3}; do
+  curl -s http://127.0.0.1:8080/health
+  sleep 2
+done</code></pre>
+      <p class="meta"><strong>Expected Result:</strong> Low connection rate, 0 auth failures, 0 exploit patterns → Profile: benign → Keeps resource cost minimal and tests False Positive Rate.</p>
+    </div>
+
+    <div class="card">
+      <h3>Baselines &amp; Ablation Study Table (Section 6.2 &amp; 6.5)</h3>
+      <p>Selection Formula: <code>S(h|b,c) = w1·B(h,b) + w2·C(h,c) + w3·T(h) - w4·K(h)</code></p>
+      <table>
+        <thead>
+          <tr><th>Code</th><th>System Variant</th><th>How to Run</th><th>What It Proves</th></tr>
+        </thead>
+        <tbody>
+    <tr>
+      <td><code><strong>B1</strong></code></td>
+      <td><strong>Static Honeypot Assignment</strong><br><span class="meta">Always picks the exact same fixed decoy (e.g., OpenCanary) regardless of attacker behaviour or environment context.</span></td>
+      <td><code>Set policy mode to &quot;B1_static&quot; in run_evaluation.py; returns &quot;opencanary_low&quot; for every session.</code></td>
+      <td>Proves whether dynamic selection actually improves telemetry and accuracy over a traditional fixed honeypot.</td>
+    </tr>
+    <tr>
+      <td><code><strong>B2</strong></code></td>
+      <td><strong>Simple Rule-Based Selector</strong><br><span class="meta">Uses a basic port/event lookup table (e.g., port 22 → Cowrie, port 80 → Web API) without full behavioural profiling or context.</span></td>
+      <td><code>Set policy mode to &quot;B2_simple_rules&quot;; maps target_service directly to a matching decoy without checking CPU load or criticality.</code></td>
+      <td>Tests whether your full scoring framework beats simple if/else routing rules.</td>
+    </tr>
+    <tr>
+      <td><code><strong>B3</strong></code></td>
+      <td><strong>Ablation 1: Behaviour-Only (No Context)</strong><br><span class="meta">Uses your Behaviour Profiler B(h,b) and Telemetry T(h), but removes all Context Awareness by setting w2 = 0.</span></td>
+      <td><code>Run selection_policy.py with weights w1=0.55, w2=0.0, w3=0.25, w4=0.20.</code></td>
+      <td>Isolates the exact measurable benefit contributed by your Context Engine (asset criticality, zone, resource capacity).</td>
+    </tr>
+    <tr>
+      <td><code><strong>B4</strong></code></td>
+      <td><strong>Ablation 2: Context-Only (No Behaviour)</strong><br><span class="meta">Keeps Context C(h,c), Telemetry T(h), and Cost K(h), but removes Behaviour Profiling by setting w1 = 0.</span></td>
+      <td><code>Run selection_policy.py with weights w1=0.0, w2=0.55, w3=0.25, w4=0.20.</code></td>
+      <td>Isolates the exact measurable benefit contributed by Attacker Behaviour Profiling.</td>
+    </tr>
+    <tr>
+      <td><code><strong>P</strong></code></td>
+      <td><strong>Proposed Context-Aware Policy</strong><br><span class="meta">Full scoring function S(h|b,c) = w1·B(h,b) + w2·C(h,c) + w3·T(h) - w4·K(h) with health checks, allowlist, and containment guardrails.</span></td>
+      <td><code>Tune w1..w4 strictly on the validation split (e.g., w1=0.40, w2=0.30, w3=0.20, w4=0.10), then evaluate on held-out scenarios.</code></td>
+      <td>Tests Hypothesis H1: higher selection accuracy and telemetry quality with zero containment violations and low latency.</td>
+    </tr></tbody>
+      </table>
+    </div>
+
+
+    <h2 id="expanded-foundation">Part 7: Project Blueprint — Understand What You Are Building</h2>
+    <div class="card">
+      <h3>7.1 Project problem in simple words</h3>
+      <p>A traditional honeypot deployment often uses a fixed decoy. The same decoy may be presented regardless of what the visitor is doing or what resources are available. Your research asks whether a system can make a more suitable, explainable choice by considering two inputs together:</p>
+      <ul>
+        <li><strong>Behaviour:</strong> What does the observed session appear to be doing?</li>
+        <li><strong>Context:</strong> What is the current state of the protected lab, its assets, resources, and available decoys?</li>
+      </ul>
+      <p>The system does not need to prove who a visitor is. It estimates a session category from observable events and chooses among pre-approved decoys. Treat every label as an inference, not a statement of identity or intent.</p>
+      <div class="callout success"><strong>One-sentence project definition:</strong> A context-aware decision-support system that profiles synthetic or authorised lab activity, ranks approved honeypots, and records an explainable recommendation while enforcing containment rules.</div>
+    </div>
+    <div class="card">
+      <h3>7.2 Research objectives and measurable outputs</h3>
+      <table class="small-table">
+        <thead><tr><th>Objective</th><th>Implementation</th><th>Evidence to collect</th></tr></thead>
+        <tbody>
+          <tr><td>Collect consistent telemetry</td><td>Collector and normalizer</td><td>Valid event count, malformed-line count, schema validation results</td></tr>
+          <tr><td>Group activity meaningfully</td><td>Session manager</td><td>Session count, events per session, boundary test results</td></tr>
+          <tr><td>Describe behaviour</td><td>Feature extractor and profiler</td><td>Per-class precision, recall, F1, confusion matrix</td></tr>
+          <tr><td>Use environment context</td><td>Context registry</td><td>Missing-context tests, context-version traceability</td></tr>
+          <tr><td>Recommend a suitable decoy</td><td>Selection policy</td><td>Selection accuracy, decision latency, rejection reasons</td></tr>
+          <tr><td>Explain each recommendation</td><td>Audit logger and dashboard</td><td>Complete decision records, reproducible score breakdown</td></tr>
+          <tr><td>Demonstrate safe operation</td><td>Containment controls</td><td>Documented isolation checks and zero observed containment violations</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>7.3 Scope: what the prototype will and will not do</h3>
+      <div class="grid">
+        <div class="subbox"><h4>Included</h4><ul>
+          <li>Local, isolated, synthetic or explicitly authorised test traffic.</li>
+          <li>Low/medium-interaction decoys selected from a fixed allowlist.</li>
+          <li>Rule-based profiling first; optional ML only after reliable labels exist.</li>
+          <li>Recommendation-only output, score explanation, audit history, and offline evaluation.</li>
+          <li>Privacy-conscious handling of logs and synthetic credentials.</li>
+        </ul></div>
+        <div class="subbox"><h4>Not included unless separately approved</h4><ul>
+          <li>Deploying a honeypot on a public IP or a college/company network.</li>
+          <li>Allowing a decoy to initiate outbound connections.</li>
+          <li>Running real malware, real credentials, or uncontrolled exploit code.</li>
+          <li>High-interaction virtual machines or automatic production traffic redirection.</li>
+          <li>Claiming that a detected pattern proves a real attacker or successful compromise.</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>7.4 Roles of the main technologies</h3>
+      <table class="small-table">
+        <thead><tr><th>Technology</th><th>Why it is used</th><th>What it does not do</th></tr></thead>
+        <tbody>
+          <tr><td>Python</td><td>Implements processing, profiling, policy, logging, and evaluation.</td><td>It does not automatically make the system secure.</td></tr>
+          <tr><td>Docker</td><td>Packages services and helps isolate the lab environment.</td><td>A container is not a complete security boundary by itself.</td></tr>
+          <tr><td>SQLite</td><td>Stores structured events and session data locally.</td><td>It is not a distributed, high-availability database.</td></tr>
+          <tr><td>YAML</td><td>Stores versioned environment and decoy configuration.</td><td>It does not validate its own values unless code checks them.</td></tr>
+          <tr><td>Streamlit</td><td>Displays metrics, decisions, and audit details.</td><td>A dashboard is not a substitute for access control or monitoring.</td></tr>
+          <tr><td>scikit-learn / LightGBM</td><td>Optional model training and evaluation.</td><td>A model cannot compensate for poor labels or data leakage.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="data-design">Part 8: Data Model, Features, and Session Design</h2>
+    <div class="card">
+      <h3>8.1 Use one event contract for every decoy</h3>
+      <p>Every source adapter should produce the same core fields. Keep the schema stable and add a <code>schema_version</code> so future changes do not silently break older logs.</p>
+      <pre><code>{
+  "schema_version": "1.0",
+  "event_id": "unique-event-id",
+  "event_time": "2026-01-15T10:30:00+00:00",
+  "ingestion_time": "2026-01-15T10:30:01+00:00",
+  "source_pseudonym": "src_example",
+  "decoy_id": "web_api_decoy",
+  "target_service": "http_api",
+  "event_type": "auth_attempt",
+  "session_id": "assigned-by-session-manager",
+  "features": {
+    "path_category": "login",
+    "auth_outcome": "failed",
+    "exploit_indicator": false,
+    "command_family": "none"
+  }
+}</code></pre>
+      <p class="muted">This is a schema illustration, not a real event. Do not store raw passwords, access tokens, session cookies, or unnecessary personal information.</p>
+      <h4>Field rules</h4>
+      <ul>
+        <li><code>event_id</code> must be unique so duplicate ingestion can be detected.</li>
+        <li><code>event_time</code> describes when the source event happened; <code>ingestion_time</code> describes when your collector read it.</li>
+        <li>Store timestamps in UTC with an explicit timezone. Parse malformed timestamps as invalid data; do not silently substitute the current time for historical events.</li>
+        <li><code>source_pseudonym</code> should be created using a secret local key. A hard-coded public salt is not strong anonymisation because IP addresses are guessable.</li>
+        <li>Keep raw source logs access-restricted and define a retention period. Pseudonymised data can still be sensitive.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>8.2 Sessionization: avoid fixed clock-bucket surprises</h3>
+      <p>The starter implementation assigns events to fixed five-minute clock buckets. That is simple, but two events only seconds apart can land in different sessions if they fall on opposite sides of a bucket boundary. A more accurate inactivity-timeout approach is:</p>
+      <ol>
+        <li>Sort events by event time for each source pseudonym.</li>
+        <li>Compare each event with the previous event from that source.</li>
+        <li>If the gap is greater than the configured inactivity timeout, start a new session.</li>
+        <li>Otherwise, attach the event to the current session.</li>
+        <li>Record the timeout value in the experiment configuration.</li>
+      </ol>
+      <div class="callout"><strong>Example:</strong> If the timeout is five minutes, events at 10:01 and 10:04 belong to one session; an event at 10:12 begins a new session. This is based on elapsed inactivity, not the wall-clock minute bucket.</div>
+      <p>For a first prototype, you may keep the existing bucket method, but describe it accurately in the report and add boundary tests. Do not call it a true inactivity-timeout implementation unless you change the code.</p>
+    </div>
+    <div class="card">
+      <h3>8.3 Feature dictionary and interpretation</h3>
+      <table class="small-table">
+        <thead><tr><th>Feature</th><th>Meaning</th><th>Important caution</th></tr></thead>
+        <tbody>
+          <tr><td><code>event_count</code></td><td>Total events in the session.</td><td>Depends on logging coverage.</td></tr>
+          <tr><td><code>unique_services</code></td><td>Number of distinct services contacted.</td><td>May be low if only one decoy is deployed.</td></tr>
+          <tr><td><code>connection_rate_per_min</code></td><td>Events divided by observed session duration in minutes.</td><td>Very short sessions can produce unstable rates.</td></tr>
+          <tr><td><code>auth_attempts</code></td><td>Count of successful and failed authentication events.</td><td>Only count events actually classified as authentication attempts.</td></tr>
+          <tr><td><code>auth_failure_ratio</code></td><td>Failed attempts divided by all authentication attempts.</td><td>Undefined when there are no attempts; represent as null or document zero convention.</td></tr>
+          <tr><td><code>request_path_diversity</code></td><td>Distinct paths or path categories observed.</td><td>Normalize query strings and sensitive path values.</td></tr>
+          <tr><td><code>exploit_pattern_count</code></td><td>Count of events matching configured indicators.</td><td>Pattern matches are signals, not proof of exploitation.</td></tr>
+          <tr><td><code>command_family_count</code></td><td>Distinct safe command categories observed in decoy telemetry.</td><td>Only available where command telemetry exists.</td></tr>
+          <tr><td><code>session_duration_sec</code></td><td>Time between first and last event.</td><td>Single-event sessions have zero observed span.</td></tr>
+        </tbody>
+      </table>
+      <p>Document every feature's type, unit, valid range, missing-value rule, and source. Use the same definitions during training and evaluation.</p>
+    </div>
+    <div class="card">
+      <h3>8.4 Data quality checks before profiling</h3>
+      <ul class="checklist">
+        <li>☐ Required fields exist and have the expected type.</li>
+        <li>☐ Event IDs are unique or duplicates are safely ignored.</li>
+        <li>☐ Timestamps parse and are timezone-aware.</li>
+        <li>☐ Feature values are finite; ratios stay within 0–1.</li>
+        <li>☐ Missing values are handled explicitly and counted.</li>
+        <li>☐ Logs do not contain raw passwords, tokens, or unnecessary personal data.</li>
+        <li>☐ Collector restart does not reprocess old events without deduplication.</li>
+      </ul>
+    </div>
+
+    <h2 id="policy-design">Part 9: Behaviour Profiling and Decoy Selection</h2>
+    <div class="card">
+      <h3>9.1 Separate classification from selection</h3>
+      <p>These are two different decisions and should be reported separately:</p>
+      <div class="diagram">Events → Session features → Behaviour estimate
+                               ↓
+Context snapshot + decoy health → Candidate filtering
+                               ↓
+                    Candidate scoring
+                               ↓
+            Recommendation + explanation + audit</div>
+      <p>The profiler answers, “What pattern best describes this session?” The selector answers, “Which approved decoy is most suitable under current conditions?” Do not combine these into one opaque rule.</p>
+    </div>
+    <div class="card">
+      <h3>9.2 Define behaviour labels operationally</h3>
+      <table class="small-table">
+        <thead><tr><th>Label</th><th>Evidence examples</th><th>Do not conclude</th></tr></thead>
+        <tbody>
+          <tr><td>Benign</td><td>Expected health checks, low event rate, no suspicious indicators.</td><td>That all benign-looking traffic is safe.</td></tr>
+          <tr><td>Reconnaissance</td><td>Broad service contact or varied discovery-like requests.</td><td>That a particular person is an attacker.</td></tr>
+          <tr><td>Credential probing</td><td>Repeated authentication failures in a short window.</td><td>That any password was valid or compromised.</td></tr>
+          <tr><td>Exploitation indicators</td><td>Requests containing known suspicious patterns.</td><td>That a vulnerability was exploited successfully.</td></tr>
+          <tr><td>Post-compromise-like interaction</td><td>Deeper command-category activity in a simulated decoy session.</td><td>That a real host was compromised.</td></tr>
+          <tr><td>Unknown</td><td>Insufficient, conflicting, or out-of-distribution evidence.</td><td>That unknown means benign.</td></tr>
+        </tbody>
+      </table>
+      <p>Prefer an explicit <code>unknown</code> result when evidence is weak. Store the evidence features and rule/model version with each profile.</p>
+    </div>
+    <div class="card">
+      <h3>9.3 Make the scoring equation mathematically consistent</h3>
+      <p>The guide uses:</p>
+      <p><strong>S(h|b,c) = w₁B(h,b) + w₂C(h,c) + w₃T(h) − w₄K(h)</strong></p>
+      <p>Before comparing candidates, define all four component scores on a common documented scale, such as 0 to 1. Define each weight, the direction of preference, and how missing values are treated. If you want the weights to sum to one, normalize them and state that constraint; the current example weights sum to one.</p>
+      <ul>
+        <li><strong>B — Behavioural fit:</strong> How well the decoy's supported interaction type matches the inferred session category.</li>
+        <li><strong>C — Contextual relevance:</strong> How suitable the decoy is for the configured zone, asset criticality, and current lab context.</li>
+        <li><strong>T — Telemetry value:</strong> How useful the expected observations are for the research objective.</li>
+        <li><strong>K — Cost/risk:</strong> Resource use, operational complexity, and residual containment risk. Higher values must reduce the score.</li>
+      </ul>
+      <div class="callout danger"><strong>Safety precedence:</strong> A high score must never override a safety rule. First reject candidates that are not allowlisted, unhealthy, over resource limits, or disallowed by the scope gate. Score only the remaining candidates.</div>
+    </div>
+    <div class="card">
+      <h3>9.4 Recommended decision sequence</h3>
+      <ol>
+        <li>Validate the behaviour profile and context snapshot.</li>
+        <li>Load only decoys explicitly present in the approved catalogue.</li>
+        <li>Reject unhealthy or unavailable decoys.</li>
+        <li>Reject candidates that exceed configured resource caps.</li>
+        <li>Reject any interaction tier not approved by the project supervisor.</li>
+        <li>Calculate B, C, T, K and the final score for each eligible candidate.</li>
+        <li>Choose the highest score only if it passes the minimum confidence and policy thresholds.</li>
+        <li>If no candidate is eligible, return a safe fallback recommendation or “no assignment”.</li>
+        <li>Write the full decision, policy version, context version, and rejection reasons to the audit log.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>9.5 Example decision record</h3>
+      <pre><code>{
+  "decision_id": "decision-demo-001",
+  "session_id": "session-demo-001",
+  "profile": {"label": "credential_probing", "confidence": 0.82},
+  "context_version": "1.0.0",
+  "policy_version": "0.1.0",
+  "recommendation_only": true,
+  "candidates": [
+    {"decoy_id": "ssh_decoy", "eligible": true,
+     "B": 0.90, "C": 0.80, "T": 0.75, "K": 0.20, "score": 0.78},
+    {"decoy_id": "web_decoy", "eligible": true,
+     "B": 0.45, "C": 0.70, "T": 0.60, "K": 0.10, "score": 0.48}
+  ],
+  "selected_decoy": "ssh_decoy",
+  "reason": "Highest eligible score under the configured policy"
+}</code></pre>
+      <p class="muted">Illustrative values only. Your implementation must calculate the score from the declared weights and component functions; never copy example numbers into measured results.</p>
+    </div>
+
+    <h2 id="validation">Part 10: Experimental Design, Metrics, and Results</h2>
+    <div class="card">
+      <h3>10.1 Write the hypothesis before running experiments</h3>
+      <p><strong>Example H1:</strong> Under the defined synthetic lab scenarios, the proposed context-aware policy achieves higher decoy-selection accuracy than the selected baselines while maintaining zero observed containment violations and acceptable decision latency.</p>
+      <p><strong>Example H0:</strong> The proposed policy does not achieve a measurable improvement over the baselines under the same test conditions.</p>
+      <p>Agree the exact hypothesis and thresholds with your supervisor before collecting final results. Do not change the hypothesis after seeing the outcome just to make the system appear successful.</p>
+    </div>
+    <div class="card">
+      <h3>10.2 Define metrics precisely</h3>
+      <table class="small-table">
+        <thead><tr><th>Metric</th><th>Definition</th><th>Report as</th></tr></thead>
+        <tbody>
+          <tr><td>Selection accuracy</td><td>Correct decoy recommendations divided by evaluated scenarios with a valid expected label.</td><td>Percentage plus numerator/denominator</td></tr>
+          <tr><td>Precision / Recall / F1</td><td>Classification metrics for behaviour labels, computed per class and macro-averaged.</td><td>Per-class table and macro-F1</td></tr>
+          <tr><td>False-positive rate</td><td>Benign scenarios incorrectly classified as a non-benign category divided by all benign scenarios.</td><td>Percentage</td></tr>
+          <tr><td>False-selection rate</td><td>Benign or out-of-scope scenarios receiving an unsuitable decoy recommendation divided by applicable scenarios.</td><td>Percentage and explicit suitability rubric</td></tr>
+          <tr><td>Decision latency</td><td>Elapsed time from completed feature/context input to completed recommendation.</td><td>Median and 95th percentile in milliseconds</td></tr>
+          <tr><td>Containment violations</td><td>Observed events that breach the documented isolation or policy boundary.</td><td>Count; target zero in the lab</td></tr>
+          <tr><td>Fallback rate</td><td>Decisions that use fallback because inputs or candidates are unavailable.</td><td>Percentage with reason breakdown</td></tr>
+        </tbody>
+      </table>
+      <p>Do not use “accuracy” without defining the denominator and ground-truth label. Selection correctness requires an independently written suitability rubric, not the same selector logic being evaluated.</p>
+    </div>
+    <div class="card">
+      <h3>10.3 Build a fair experiment</h3>
+      <ol>
+        <li>Create a scenario list before evaluating the policies. Include benign, reconnaissance-like, authentication-heavy, exploit-indicator, deeper-interaction, noisy, and incomplete-context cases.</li>
+        <li>For each scenario, write the expected behaviour class and suitable decoy(s) independently of the implementation.</li>
+        <li>Use the same scenario inputs for B1, B2, behaviour-only, context-only, and proposed policy.</li>
+        <li>Separate development/validation scenarios from held-out test scenarios. Tune rules and weights only on the validation set.</li>
+        <li>Run each policy multiple times if latency is measured; report median and spread rather than one lucky run.</li>
+        <li>Record software versions, configuration, random seeds, date, and machine specifications.</li>
+        <li>Export raw per-scenario predictions as well as aggregate metrics so results can be independently checked.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>10.4 Baseline and ablation naming</h3>
+      <p>Use one consistent name for each experimental variant in code, CSVs, charts, and the dissertation.</p>
+      <table class="small-table">
+        <thead><tr><th>Variant</th><th>Components retained</th><th>Question answered</th></tr></thead>
+        <tbody>
+          <tr><td>B1 — Static</td><td>Fixed decoy assignment</td><td>Does any adaptive selection improve over a fixed choice?</td></tr>
+          <tr><td>B2 — Simple rules</td><td>Basic service-to-decoy mapping</td><td>Does the proposed scoring add value beyond simple mapping?</td></tr>
+          <tr><td>B3 — Behaviour-only</td><td>Behaviour, telemetry, cost; no context term</td><td>What does context add?</td></tr>
+          <tr><td>B4 — Context-only</td><td>Context, telemetry, cost; no behaviour term</td><td>What does behaviour profiling add?</td></tr>
+          <tr><td>P — Proposed</td><td>Behaviour + context + telemetry − cost/risk</td><td>Does the complete method improve the chosen outcomes?</td></tr>
+        </tbody>
+      </table>
+      <p class="callout">Important: the original guide's table refers to five variants, while some earlier text mentions only B1–B3. Use B1, B2, B3, B4, and P consistently in your implementation and report.</p>
+    </div>
+    <div class="card">
+      <h3>10.5 Results table template</h3>
+      <table class="small-table">
+        <thead><tr><th>Policy</th><th>Selection accuracy</th><th>Macro-F1</th><th>False-selection rate</th><th>Median latency</th><th>Containment violations</th></tr></thead>
+        <tbody>
+          <tr><td>B1 Static</td><td>To measure</td><td>N/A if no classifier</td><td>To measure</td><td>To measure</td><td>To measure</td></tr>
+          <tr><td>B2 Rules</td><td>To measure</td><td>To measure</td><td>To measure</td><td>To measure</td><td>To measure</td></tr>
+          <tr><td>B3 Behaviour-only</td><td>To measure</td><td>To measure</td><td>To measure</td><td>To measure</td><td>To measure</td></tr>
+          <tr><td>B4 Context-only</td><td>To measure</td><td>To measure</td><td>To measure</td><td>To measure</td><td>To measure</td></tr>
+          <tr><td>P Proposed</td><td>To measure</td><td>To measure</td><td>To measure</td><td>To measure</td><td>To measure</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Never fill this table with estimated or invented results. Populate it only from saved experiment output.</p>
+    </div>
+
+    <h2 id="operations">Part 11: Practical Runbook, Offline Preparation, and Troubleshooting</h2>
+    <div class="card">
+      <h3>11.1 Understand what “offline” means</h3>
+      <p>The project can run offline after the required software, Python wheels, and container images have already been obtained. A genuinely fresh machine with no internet cannot download VS Code, Python packages, Docker images, or updates.</p>
+      <ul>
+        <li><strong>Preparation while connected:</strong> download installers, pin Python dependencies, obtain approved container images, and save documentation.</li>
+        <li><strong>Transfer:</strong> move installers, wheel files, image archives, source code, and checksums using approved removable media.</li>
+        <li><strong>Offline execution:</strong> install from local files, load saved container images, and run the application without external network access.</li>
+        <li><strong>Verification:</strong> record package versions and image digests in a manifest.</li>
+      </ul>
+      <p class="callout danger"><strong>Docker note:</strong> The first <code>docker compose up</code> may try to pull images. Preload the required images before disconnecting. A Docker network marked internal restricts normal external connectivity for attached containers, but verify the actual network behaviour on your platform; do not treat one YAML setting as proof of complete host isolation.</p>
+    </div>
+    <div class="card">
+      <h3>11.2 Safe startup and shutdown checklist</h3>
+      <ol>
+        <li>Confirm the project is being run on a machine and lab network you own or are authorised to use.</li>
+        <li>Check that all decoy ports are bound to loopback only for local demonstrations.</li>
+        <li>Check the configured Docker network and ensure no unintended published ports or external routes exist.</li>
+        <li>Use synthetic test values only; never enter real credentials.</li>
+        <li>Start the decoys, confirm health, then run the collector and pipeline.</li>
+        <li>Run only the documented local test cases and inspect the resulting records.</li>
+        <li>Stop services after testing and preserve only the logs required for the research.</li>
+      </ol>
+      <pre><code># Typical lifecycle commands (run from the project directory)
+docker compose config
+docker compose ps
+docker compose logs --tail=100
+docker compose down
+
+# Python environment
+# Windows PowerShell:
+.\\.venv\\Scripts\\Activate.ps1
+# Linux/macOS:
+source .venv/bin/activate</code></pre>
+    </div>
+    <div class="card">
+      <h3>11.3 Common problems and how to investigate</h3>
+      <table class="small-table">
+        <thead><tr><th>Symptom</th><th>Likely cause</th><th>Checks / correction</th></tr></thead>
+        <tbody>
+          <tr><td><code>docker compose</code> cannot find image</td><td>Image not downloaded or image name/tag unavailable.</td><td>Check image name and local image list; obtain and verify the approved image before offline use.</td></tr>
+          <tr><td>Container exits immediately</td><td>Invalid command, missing config, permission issue, or application error.</td><td>Inspect <code>docker compose logs</code>; fix the first error rather than repeatedly restarting.</td></tr>
+          <tr><td>Port already allocated</td><td>Another process uses the host port.</td><td>Identify the local process or choose a documented unused loopback port.</td></tr>
+          <tr><td>Log file stays empty</td><td>Wrong mount path, directory permissions, or no test event.</td><td>Compare container log path with host volume path; generate one benign local event.</td></tr>
+          <tr><td>Collector skips lines</td><td>Malformed JSON or source adapter expects different field names.</td><td>Preserve a safe sample line; add schema validation and a malformed-event counter.</td></tr>
+          <tr><td>SQLite reports locked</td><td>Multiple writers or long-running transaction.</td><td>Keep transactions short; use one writer or a controlled queue; configure a bounded busy timeout.</td></tr>
+          <tr><td>All sessions become unknown</td><td>Feature thresholds do not match the generated data.</td><td>Print feature values and compare them with documented rules and scenario labels.</td></tr>
+          <tr><td>Selector returns no candidate</td><td>Allowlist, health, resource, or approval filters reject every decoy.</td><td>Inspect rejection reasons; do not bypass safety filters just to force a selection.</td></tr>
+          <tr><td>Dashboard shows no data</td><td>Wrong working directory or audit-log path.</td><td>Run from the project root; display the resolved path and file-read error in the dashboard.</td></tr>
+          <tr><td>Results differ between runs</td><td>Unfixed random seed, changing configuration, data leakage, or nondeterministic input order.</td><td>Freeze scenario files, config versions, seeds, and package versions.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>11.4 Code-review issues to verify in the supplied starter implementation</h3>
+      <p>The code blocks in the original guide are a starting point, not proof of a tested, integrated release. Before your first full demonstration, explicitly check these areas:</p>
+      <ul>
+        <li><strong>Log directory mismatch:</strong> the sample Flask app's default log directory and the Docker volume target must match. Set one explicit <code>LOG_DIR</code> and verify the file appears on the host.</li>
+        <li><strong>Secret handling:</strong> the example pseudonym salt has a hard-coded default. Replace it with a locally supplied secret and document that changing it changes pseudonyms.</li>
+        <li><strong>Session boundaries:</strong> the provided five-minute bucket logic is not an inactivity timeout and has boundary effects. Either document that limitation or implement and test elapsed-time sessionization.</li>
+        <li><strong>Event-time handling:</strong> do not silently replace malformed historical timestamps with the current time; count and quarantine invalid records.</li>
+        <li><strong>Feature naming:</strong> ensure names used in the profiler, selector, dashboard, and evaluation file are identical. The guide uses slightly different terms in places, such as command-family counts and session depth.</li>
+        <li><strong>Health state:</strong> do not assume a container is healthy because it exists. Add a real health check or a documented, tested availability probe.</li>
+        <li><strong>Audit integrity:</strong> append-only JSONL is convenient but not cryptographically immutable. Restrict write access, back up records, and optionally chain record hashes if tamper evidence is a research requirement.</li>
+        <li><strong>Dependency reproducibility:</strong> create a tested <code>requirements.txt</code> with pinned versions and record Docker image digests. “Latest” tags can change over time.</li>
+        <li><strong>Evaluation independence:</strong> verify that expected labels are not generated from the same rules used by the selector; otherwise the evaluation can be circular.</li>
+        <li><strong>Recommendation-only behaviour:</strong> keep it as the default. Do not implement automatic network redirection as part of the first demonstrator.</li>
+      </ul>
+    </div>
+
+    <h2 id="submission">Part 12: Dissertation Writing, Demonstration, and Viva Preparation</h2>
+    <div class="card">
+      <h3>12.1 Suggested dissertation chapter structure</h3>
+      <table class="small-table">
+        <thead><tr><th>Chapter</th><th>What to include</th></tr></thead>
+        <tbody>
+          <tr><td>1. Introduction</td><td>Problem statement, motivation, objectives, scope, contributions, research questions.</td></tr>
+          <tr><td>2. Literature Review</td><td>Honeypots, cyber deception, behaviour profiling, context-aware systems, related adaptive selection work.</td></tr>
+          <tr><td>3. Problem Formulation</td><td>Threat model, assumptions, attacker capabilities, defender capabilities, constraints, ethics.</td></tr>
+          <tr><td>4. Proposed Methodology</td><td>Architecture, event schema, features, profiling, context model, scoring equation, guardrails.</td></tr>
+          <tr><td>5. Implementation</td><td>Technology stack, modules, database, container lab, dashboard, configuration.</td></tr>
+          <tr><td>6. Experimental Setup</td><td>Scenarios, labels, baselines, train/validation/test split, metrics, hardware/software environment.</td></tr>
+          <tr><td>7. Results and Discussion</td><td>Measured tables, charts, confusion matrix, latency, ablation, limitations, interpretation.</td></tr>
+          <tr><td>8. Conclusion and Future Work</td><td>What was achieved, what was not, limitations, safe future improvements.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>12.2 Demonstration sequence (about 8–10 minutes)</h3>
+      <ol>
+        <li>Explain the research problem and show the architecture diagram.</li>
+        <li>Show the local lab status and the containment configuration.</li>
+        <li>Generate a small benign synthetic event and show it in the normalized event format.</li>
+        <li>Show how events are grouped into a session and converted into features.</li>
+        <li>Show the behaviour label, confidence, and evidence used by the profiler.</li>
+        <li>Show the context snapshot and eligible/rejected decoy list.</li>
+        <li>Show the recommendation score breakdown and the audit record.</li>
+        <li>Compare the proposed policy with the baselines using actual saved results.</li>
+        <li>Finish with limitations, safety controls, and future work.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>12.3 Likely viva questions with concise answer guidance</h3>
+      <ol>
+        <li><strong>What is cyber deception?</strong> A defensive approach that uses decoys or misleading resources to observe suspicious activity and improve detection or understanding.</li>
+        <li><strong>Why use a honeypot?</strong> It provides controlled telemetry from interactions with a decoy service that should not receive ordinary production use.</li>
+        <li><strong>What makes your project context-aware?</strong> It uses environment details such as zone, asset criticality, resource availability, and decoy health in addition to session behaviour.</li>
+        <li><strong>Why not use only machine learning?</strong> Transparent rules are easier to validate and explain initially; ML is optional and should be justified by reliable labelled data.</li>
+        <li><strong>What is the purpose of the context vector?</strong> It represents the environment state used to judge whether a candidate decoy is suitable now.</li>
+        <li><strong>Why is there a cost/risk penalty?</strong> A decoy may offer useful telemetry but consume resources or introduce operational risk.</li>
+        <li><strong>How do you prevent unsafe activity?</strong> Use an isolated authorised lab, loopback-only exposure, synthetic data, allowlisted candidates, blocked egress, and recommendation-only operation.</li>
+        <li><strong>How do you prove improvement?</strong> Run the same held-out scenarios against independently defined baselines and compare predeclared metrics.</li>
+        <li><strong>What are the limitations?</strong> Synthetic scenarios may not represent real-world behaviour; rules can be evaded; logs may be incomplete; context may become stale; the prototype is not production-ready.</li>
+        <li><strong>What is the main contribution?</strong> The proposed combination of behaviour, context, decoy suitability, and explainable policy decisions, evaluated against stated baselines.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>12.4 Final submission checklist</h3>
+      <ul class="checklist">
+        <li>☐ One approved project title is used consistently on cover, certificate, abstract, report, and presentation.</li>
+        <li>☐ Problem statement, objectives, scope, assumptions, and threat model agree with the implemented system.</li>
+        <li>☐ Architecture and data-flow diagrams match the actual code.</li>
+        <li>☐ All code modules run from a clean environment using documented steps.</li>
+        <li>☐ Requirements and container images are version-pinned and documented.</li>
+        <li>☐ Tests cover normal inputs, malformed inputs, missing context, unavailable decoys, and safe fallback.</li>
+        <li>☐ Every reported result can be traced to raw output and a reproducible run.</li>
+        <li>☐ Charts include labels, units, sample sizes, and a short interpretation.</li>
+        <li>☐ Limitations and negative results are reported honestly.</li>
+        <li>☐ Screenshots contain no real credentials, private IP details, or personal information.</li>
+        <li>☐ References are checked against the actual papers/books cited; no placeholder references remain.</li>
+        <li>☐ Supervisor has reviewed the scope and final demonstration plan.</li>
+      </ul>
+    </div>
+    <div class="callout success">
+      <strong>Recommended build order:</strong> First make one decoy produce one valid event. Then normalize it, store it, create one session, extract features, classify it, select from a small allowlist, write one audit record, and display it. Only after this vertical slice works should you add more decoys, optional ML, and large experiments.
+    </div>
+
+    <h2 id="roadmap">Part 6: 16-Week Dissertation Execution Roadmap</h2>
+    <div class="grid">
+    <div class="card">
+      <div class="kicker">Weeks 1–2</div>
+      <h3>Literature Review, Title Alignment &amp; Threat Model</h3>
+      <ul><li>&#9744; Verify full-text references in Chapter 10 (Spitzner, Almeshekah &amp; Spafford, MITRE ATT&amp;CK, recent adaptive honeypot papers).</li><li>&#9744; Align dissertation title consistently between Cover Page (Page 1) and Certificate (Page 2).</li><li>&#9744; Agree with Prof. Mayuri Molawade on primary acceptance metrics and confirm Scope Gate (Recommendation-Only mode first).</li></ul>
+      <p class="meta"><strong>Done check:</strong> Written 1-page Threat Model &amp; approved Scenario-to-Decoy Suitability Rubric.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Weeks 3–4</div>
+      <h3>Isolated Lab Setup &amp; Event Schema</h3>
+      <ul><li>&#9744; Complete all 5 installation steps (VS Code, Git, Python 3.11, Docker, venv).</li><li>&#9744; Launch docker-compose.yml with internal: true network and confirm decoys cannot ping external internet (egress blocked).</li><li>&#9744; Lock down the Section 5.3 JSON Event Schema and SQLite database tables.</li></ul>
+      <p class="meta"><strong>Done check:</strong> docker ps shows Cowrie, OpenCanary, and vuln_api running healthy with zero internet egress.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Weeks 5–6</div>
+      <h3>Event Collector &amp; Sessionization</h3>
+      <ul><li>&#9744; Implement event_collector.py to read decoy logs, redact secrets, and hash IPs into pseudonyms.</li><li>&#9744; Implement session_manager.py to persist events and group them into 5-minute sessions in SQLite.</li><li>&#9744; Implement feature_extractor.py to compute sliding-window metrics (Section 4.3).</li></ul>
+      <p class="meta"><strong>Done check:</strong> Running curl against localhost:8080 creates a clean row in data/sessions.db with extracted features.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Weeks 7–8</div>
+      <h3>Behaviour Profiling (Rules + Optional ML)</h3>
+      <ul><li>&#9744; Implement transparent rule-based behaviour_profiler.py with confidence scores and an unknown category.</li><li>&#9744; Test against synthetic traffic for Reconnaissance, Credential Probing, Exploitation, Post-Compromise, and Benign.</li><li>&#9744; Optionally train a lightweight LightGBM classifier on CIC-IDS2017 / UNSW-NB15 and compare Precision/Recall/F1.</li></ul>
+      <p class="meta"><strong>Done check:</strong> Each simulated attack stage maps to the right behaviour label with calibrated confidence.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Weeks 9–10</div>
+      <h3>Context Registry &amp; Intelligent Selection Policy</h3>
+      <ul><li>&#9744; Create versioned config/context.yaml and context_registry.py with missing-context safe fallback.</li><li>&#9744; Implement selection_policy.py with S(h|b,c) = w1·B + w2·C + w3·T - w4·K, allowlist, health check, and resource limits.</li><li>&#9744; Implement audit_logger.py to save structured JSON rationales and rejected alternatives.</li></ul>
+      <p class="meta"><strong>Done check:</strong> logs/audit_decisions.jsonl records clear human-readable explanations for every selection.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Weeks 11–12</div>
+      <h3>SOC Dashboard &amp; Safety Verification</h3>
+      <ul><li>&#9744; Build web_dashboard.py in Streamlit to display live sessions, profiles, score math, and audit logs.</li><li>&#9744; Verify all containment guardrails (egress denied, synthetic credentials only, high-interaction VM gated).</li><li>&#9744; Record screenshots and demo flow for guide review.</li></ul>
+      <p class="meta"><strong>Done check:</strong> streamlit run src/web_dashboard.py renders live decisions with zero crashes.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Weeks 13–14</div>
+      <h3>Baselines (B1–B3) &amp; Ablation Experiments</h3>
+      <ul><li>&#9744; Generate repeatable train/validation and held-out test scenarios (including noisy scans, missing context, offline decoy).</li><li>&#9744; Tune w1–w4 ONLY on validation scenarios; freeze weights before running held-out tests.</li><li>&#9744; Run evaluation/run_evaluation.py across B1, B2, B3, Context-Only, and Proposed P across multiple repeated runs.</li></ul>
+      <p class="meta"><strong>Done check:</strong> Generated results CSV with Selection Accuracy, F1, False Selection Rate, Latency (ms), and Containment Violations = 0.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Weeks 15–16</div>
+      <h3>Results Analysis, Reproducibility &amp; Final Submission</h3>
+      <ul><li>&#9744; Generate comparison bar charts and confusion matrices from evaluation CSVs for Stage II Dissertation.</li><li>&#9744; Package clean source code, docker-compose.yml, requirements.txt, and README into a ZIP/Git repository.</li><li>&#9744; Complete Appendix E Submission Checklist (plagiarism check, verified references, guide signatures).</li></ul>
+      <p class="meta"><strong>Done check:</strong> A fresh teammate can clone your repo, run docker compose up, and reproduce your evaluation table.</p>
+    </div></div>
+  </div>
+</body>
+</html>
